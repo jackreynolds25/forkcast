@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forkcast privacy</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{color-scheme:dark;--bg:#14110f;--card:#1e1916;--ink:#f5ede4;--mute:#a69688;--acc:#ff6a3d}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:30px;letter-spacing:-.02em;margin:0 0 4px}
+h2{font-size:18px;margin:28px 0 6px}
+p,li{color:#e6dcd2}
+.mark{font-weight:800;font-size:20px}.mark i{font-style:normal;color:var(--acc)}
+.mute{color:var(--mute);font-size:14px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<p class="mark">fork<i>cast</i></p>
+<h1>Privacy</h1>
+<p class="mute">Last updated 12 December 2026</p>
+
+<p>Forkcast is a private, invite-only food diary run by Jack Reynolds for himself and people he invites. This page explains what it stores and how to get it removed.</p>
+
+<h2>Who is responsible</h2>
+<p>Jack Reynolds is responsible for the data Forkcast holds. Contact: <a href="mailto:jackreynolds25@gmail.com">jackreynolds25@gmail.com</a>.</p>
+
+<h2>What Forkcast stores</h2>
+<ul>
+<li><b>Your account:</b> your name and email address from Google sign-in.</li>
+<li><b>What you log:</b> the meals you describe, scan or tap, with their calorie and nutrient estimates.</li>
+<li><b>Body basics you enter:</b> sex, year of birth, height, weight, activity level, your goal and targets. These are used only to estimate your calorie needs.</li>
+<li><b>Apple Health data, if you connect it:</b> daily activity (energy burned, steps, exercise minutes), resting heart rate, workouts and weigh-ins (weight, body fat, lean mass), sent by the Health Auto Export app to your private sync link.</li>
+</ul>
+
+<h2>How it's used</h2>
+<p>Only to show you your own food log, targets and trends. The text of each meal you describe is sent to Anthropic's Claude API to work out the nutrition. Barcodes are looked up in Open Food Facts. Nothing is sold, shared for advertising or used for anything else. Other Forkcast users cannot see your data.</p>
+
+<h2>Where it's kept</h2>
+<p>In a Supabase database (EU, London region) that only the Forkcast service can read. Sign-in is handled by Google and Supabase.</p>
+
+<h2>Your choices</h2>
+<ul>
+<li>Export your meal log as a CSV from Settings at any time.</li>
+<li>Delete any meal from your diary.</li>
+<li>Stop Apple Health syncing by deleting the automation in Health Auto Export.</li>
+<li>Ask for your account and all your data to be deleted by emailing the address above. It will be done within 30 days.</li>
+</ul>
+
+<p class="mute"><a href="./">Back to Forkcast</a></p>
+</main>
+</body>
+</html>
