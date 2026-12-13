@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 /* Forkcast — a pocket food diary: today's ring on top, what you ate below, a big record button under your thumb. */
 :root{color-scheme:dark;--bg:#14110f;--card:#1e1916;--card2:#28211d;--line:#352c27;--ink:#f5ede4;--mute:#a69688;--acc:#ff6a3d;--pro:#93c2ae;--soft:rgba(255,106,61,.14)}
@@ -279,6 +279,107 @@ body.home .daynav{visibility:hidden}
 .fadein{animation:fdi .6s ease both}
 @keyframes fdi{from{opacity:0}}
 .gate input{font-size:18px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;width:min(320px,80vw);margin:16px 0}
+
+/* ---------- game layer: levels, XP, streaks, quests, ratings ---------- */
+.dsp{font-family:Archivo,Figtree,system-ui,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.wbig,.kpi .v,.card .v,.tot,.hi,.onb .big{font-family:Archivo,Figtree,system-ui,sans-serif;font-stretch:118%}
+.big{font-family:Archivo,Figtree,system-ui,sans-serif;font-stretch:108%;font-size:clamp(40px,12vw,54px)}
+.secth{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+
+.gstrip{padding:8px 0 0}
+.pills{display:flex;gap:6px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.pill.fire{background:rgba(255,106,61,.16);border-color:rgba(255,106,61,.5);color:#ffb08f}
+.pill .ix{color:#e2b75a;display:grid}
+.pill.lv{margin-left:auto;gap:7px;padding:0 6px 0 10px}
+.pill.lv b{background:var(--acc);color:#fff;border-radius:6px;min-width:24px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 5px}
+.pill.lv.up b{animation:lvup 1.2s ease 2}
+@keyframes lvup{50%{box-shadow:0 0 0 6px rgba(255,106,61,.35)}}
+.dayh{display:flex;align-items:baseline;gap:6px;margin:14px 0 0}
+.dayh .n{font-size:40px;line-height:1}
+.dayh .of{font-size:18px;color:var(--mute)}
+.hbar{display:grid;grid-template-columns:repeat(66,minmax(0,1fr));gap:1px;margin:10px 0 2px}
+.hbar i{height:5px;background:var(--card2);border-radius:1px}
+.hbar i.on{background:var(--acc)}
+.hbar i.miss{background:#4a3a32}
+.hcap{font-size:12px;color:var(--mute)}
+.hcap b{color:var(--ink);font-weight:600}
+
+.quests{margin:4px 0 22px}
+.qhead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.qhead h2{margin:0 auto 0 0;font-size:22px}
+.qtabs{display:flex;gap:5px}
+.qt{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.qt small{font-size:11px;opacity:.75}
+.qt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qsum{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute);margin:0 0 10px;min-height:20px}
+.qsum b{color:var(--ink);font-weight:700}
+.boost{display:inline-flex;align-items:center;gap:3px;background:#e2b75a;color:#1a1408;font-weight:700;border-radius:999px;padding:1px 9px 1px 7px;font-size:12px}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.quest{position:relative;overflow:hidden;border-radius:16px;padding:12px 60px 14px 14px;min-height:108px;border:1px solid color-mix(in srgb,var(--qc) 30%,var(--line));background:radial-gradient(85% 150% at 100% 70%,color-mix(in srgb,var(--qc) 30%,transparent),transparent 65%),linear-gradient(180deg,var(--card2),var(--card));animation:fdi .4s both}
+.qart{position:absolute;right:-10px;bottom:-22px;width:128px;height:128px;color:var(--qc);opacity:.28;transform:rotate(-12deg);pointer-events:none}
+.qart svg{width:100%;height:100%;display:block}
+.qstreak{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#ffb08f;background:rgba(255,106,61,.16);border:1px solid rgba(255,106,61,.5);border-radius:6px;padding:0 6px 0 4px;height:22px;margin-bottom:6px;position:relative}
+.qnew{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--mute);height:22px;margin-bottom:6px}
+.qt2{font-size:20px;line-height:1.15;margin:0 0 7px;position:relative}
+.qmeta{display:flex;flex-wrap:wrap;gap:4px 0;font-size:12px;color:var(--mute);font-weight:600;position:relative}
+.qmeta>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.qmeta>span+span::before{content:"";width:1px;height:11px;background:color-mix(in srgb,var(--mute) 40%,transparent);margin:0 8px}
+.bars{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.bars i{width:3px;border-radius:1px;background:currentColor;opacity:.3}
+.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:8px}.bars i:nth-child(3){height:11px}
+.l1 .bars i:nth-child(1),.l2 .bars i:nth-child(-n+2),.l3 .bars i{opacity:1}
+.qbar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden;position:relative}
+.qbar i{display:block;height:100%;border-radius:4px;background:var(--qc);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.qxp{position:absolute;top:13px;right:14px;font-size:12px;font-weight:700;color:var(--mute)}
+.qbox{position:absolute;right:14px;top:50%;margin-top:-8px;width:30px;height:30px;border-radius:8px;border:1.5px solid rgba(245,237,228,.45);display:grid;place-items:center;background:rgba(20,17,15,.35)}
+.quest.done .qbox{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.quest.done .qxp{color:var(--ink)}
+.quest.fresh .qbox{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
+.quest.fresh{animation:glow 1.4s ease}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:none}}
+@keyframes glow{30%{box-shadow:0 0 0 2px var(--qc),0 0 28px color-mix(in srgb,var(--qc) 50%,transparent)}}
+.quest.missed,.quest.over{filter:saturate(.3);opacity:.75}
+.quest.over .qmeta>span:last-child{color:#ff8a6b}
+.qempty{text-align:center;color:var(--mute);font-size:14px;padding:20px 10px;background:var(--card);border-radius:16px}
+.qempty b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+
+.rate{border-radius:22px;padding:18px 16px 14px;margin:0 0 12px;background:radial-gradient(110% 60% at 100% 100%,rgba(147,194,174,.10),transparent 60%),var(--card);border:1px solid var(--line)}
+.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rtop h2{margin:0;font-size:28px;line-height:1.05}
+.rtabs{display:flex;gap:6px;margin:12px 0 14px}
+.rtabs button{height:34px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mute);background:var(--card2)}
+.rtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rtabs button:disabled{opacity:.35}
+.lvcard{display:grid;grid-template-columns:auto 1fr;align-items:end;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:0 14px 12px 0;overflow:hidden}
+.lvbox{background:linear-gradient(160deg,#ff8a5c,var(--acc) 60%,#e8501f);color:#fff;border-radius:0 0 16px 0;padding:12px 20px 10px 16px;display:grid;gap:2px;box-shadow:0 8px 24px rgba(255,106,61,.25)}
+.lvbox b{font-size:54px;line-height:.95}
+.lvbox .lbl{color:rgba(255,255,255,.88)}
+.xpbox{text-align:right;padding-bottom:6px}
+.xpbox b{font-size:30px;line-height:1;display:block;margin-bottom:4px}
+.segs{grid-column:1/-1;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:14px 0 0 14px}
+.segs i{height:10px;border-radius:2px;background:var(--card2)}
+.segs i.on{background:var(--acc);box-shadow:0 0 8px rgba(255,106,61,.45)}
+.tonext{grid-column:1/-1;text-align:center;font-size:12px;color:var(--mute);margin-top:7px;padding-left:14px}
+.rcap{font-size:12px;color:var(--mute);margin:14px 0 0}
+.rstats{list-style:none;margin:2px 0 8px;padding:0}
+.rstats li{border-top:1px solid var(--line)}
+.rstats li:first-child{border-top:0}
+.rs{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;text-align:left}
+.rs .ri{width:22px;flex:none;display:grid;place-items:center}
+.rs .lbl{flex:1;color:var(--ink);font-size:12px}
+.rd{font-size:12px;font-weight:700;min-width:40px;text-align:right;white-space:nowrap}
+.rd.up{color:#7fd18b}.rd.dn{color:#ff8a6b}.rd.eq{color:var(--mute)}
+.rs b{font-size:42px;line-height:1;min-width:88px;text-align:right}
+.rs b.nil{color:var(--line)}
+.rhow{font-size:13px;color:var(--mute);margin:-8px 0 12px 34px;line-height:1.4}
+.sharebar{display:flex;align-items:center;gap:12px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;margin-top:2px}
+.sharebar>span{flex:1}
+.sharebar b{display:block;font-size:15px}
+.sharebar small{color:var(--mute);font-size:12px}
+.sharebar em{font-style:normal;color:var(--acc);font-weight:700}
+.shs img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;background:var(--bg);margin:12px 0 14px}
 </style>
 </head>
 <body>
@@ -297,6 +398,7 @@ body.home .daynav{visibility:hidden}
     <div class="hdate" id="hiD"></div>
     <ul class="ins" id="ins"></ul>
   </section>
+  <section class="rate" id="rate" hidden></section>
   <div class="per" id="per"><button class="chip" data-p="7">7D</button><button class="chip" data-p="30">30D</button><button class="chip" data-p="90">90D</button><button class="chip" data-p="365">1Y</button><button class="chip" data-p="all">All</button></div>
   <div id="hnote"></div>
   <section class="chart wcard">
@@ -312,6 +414,7 @@ body.home .daynav{visibility:hidden}
   <section class="chart"><h3>Resting heart rate</h3><div class="lg" id="rLg"></div><div class="fig" id="cHR" style="height:120px"></div></section>
 </main>
 <main id="vToday" hidden>
+<section class="gstrip" id="gstrip" hidden><div class="pills" id="pills"></div><div class="dayh" id="dayh"></div><div id="habit"></div></section>
 <section class="ring">
   <div class="ringbox">
     <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -324,6 +427,7 @@ body.home .daynav{visibility:hidden}
   </div>
 </section>
 <div class="stats num" id="stats"></div>
+<section class="quests" id="quests" hidden><div class="qhead"><h2 class="dsp">Quests</h2><div class="qtabs" id="qtabs"></div></div><div class="qsum" id="qsum"></div><ul class="qlist" id="qlist"></ul></section>
 <section class="cards" id="cards"></section>
 <div class="secth" id="mealsh">Meals</div>
 <ul class="tl" id="tl"></ul>
@@ -370,6 +474,7 @@ body.home .daynav{visibility:hidden}
   <div class="acts" style="margin-top:12px"><button class="btn" id="scanx" type="button">Close</button></div>
 </div>
 <div class="sheet prod" id="prodsheet" role="dialog" aria-label="Product"></div>
+<div class="sheet shs" id="shsheet" role="dialog" aria-label="Share your progress"><h2 style="margin:0;font-size:20px">Share your progress</h2><img id="shimg" alt="Your Forkcast level and rating"><div class="acts"><button class="btn" type="button" data-sh="close">Close</button><button class="btn pri" type="button" id="shgo" data-sh="go">Share</button></div></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button id="tbtn"></button></div>
 <div class="gate" id="gate">
   <div class="gbox">
@@ -417,7 +522,7 @@ try{const h=new URLSearchParams(location.hash.slice(1)).get('k');token=localStor
   if(h)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 async function api(path,opt={}){
   const ah=await authHeaders();if(!ah){showGate();throw{code:401}}
-  const r=await fetch(API+path,{...opt,headers:{...ah,...(opt.body&&!(opt.body instanceof Blob)?{'content-type':'application/json'}:{}),...(opt.headers||{})}});
+  const r=await fetch((/^https:/.test(path)?'':API)+path,{...opt,headers:{...ah,...(opt.body&&!(opt.body instanceof Blob)?{'content-type':'application/json'}:{}),...(opt.headers||{})}});
   if(r.status===401){showGate(ah.Authorization?'Please sign in again.':'That code didn’t work.');throw{code:401}}
   const ct=r.headers.get('content-type')||'';
   const body=ct.includes('json')?await r.json():await r.text();
@@ -450,7 +555,7 @@ async function load(){
 let tab='home',period='30',S=null,animNext=true;
 try{tab=localStorage.getItem('fc_tab')||'home';period=localStorage.getItem('fc_per2')||'30'}catch(e){}
 if(!['7','30','90','365','all'].includes(period))period='30';
-function refresh(){return tab==='home'?loadSummary():load()}
+function refresh(){return Promise.all([loadProgress(),tab==='home'?loadSummary():load()])}
 function setTab(t){tab=t;try{localStorage.setItem('fc_tab',t)}catch(e){}
   $('vHome').hidden=t!=='home';$('vToday').hidden=t!=='today';document.body.classList.toggle('home',t==='home');
   $('tHome').setAttribute('aria-selected',t==='home');$('tToday').setAttribute('aria-selected',t==='today');
@@ -629,7 +734,7 @@ function drawHR(el){el._w=Math.round(el.getBoundingClientRect().width);const W=e
 function renderHome(){if(!S)return;markPer();byDay=new Map(S.rows.map(r=>[dkey(r),r]));
   const cur=stats(dayList(S.from,S.to)),prev=S.prevFrom?stats(dayList(S.prevFrom,shift(S.from,-1))):stats([]);
   const trw=weightSeries().filter(p=>p.day>=S.from);
-  renderHero(cur,prev,trw);renderWeightHead(trw);renderKpis(cur,prev);
+  renderHero(cur,prev,trw);if(G)renderRating();renderWeightHead(trw);renderKpis(cur,prev);
   const hd=dayList(S.from,S.to).filter(x=>burnOf(x.r)!=null).length;
   $('hnote').innerHTML=hd===0?`<div class="note">No Apple Health data in this period yet. Check the Health Auto Export automations are switched on.</div>`:'';
   drawAll();drawDow();drawWk();animNext=false}
@@ -683,6 +788,7 @@ function render(){
   $('stats').innerHTML=`<span>Carbs <b>${fmt(t.carbs_g)} g</b></span><span>Fat <b>${fmt(t.fat_g)} g</b></span><span>Fibre <b>${fmt(t.fibre_g)} g</b></span>${t.alcohol_units?`<span>Alcohol <b>${t.alcohol_units} u</b></span>`:''}`;
   $('dayl').textContent=dayLabel(view);$('next').disabled=view>=london().day;
   renderCards(t);
+  if(G){renderStrip();renderQuests()}
   if(!meals.length){$('tl').innerHTML=`<li class="empty"><b>${view===london().day?'Nothing logged yet today':'Nothing logged this day'}</b>Tap the mic and say what you ate.</li>`;return}
   $('tl').innerHTML=meals.map(m=>{const its=m.items||[],open=openId===m.id;
     return`<li class="entry"><button class="erow" data-open="${esc(m.id)}" aria-expanded="${open}"><span class="etime num">${esc(hhmm(m.eaten_at))}</span><span class="ebody"><span class="etype">${esc(m.meal_type)}</span><span class="enames">${esc(its.map(i=>i.name).join(', ')||m.raw_text)}</span></span><span class="ekcal num">${fmt(m.total_kcal)}${m.confidence!=='high'?'<span class="est">est.</span>':''}</span></button>
@@ -752,9 +858,16 @@ $('card').addEventListener('input',stopTimer);
 async function save(){
   if(!draft||!draft.items||draft.saving)return;stopTimer();draft.saving=true;
   const d=draft;closeCard();
+  const before=G&&P?{xp:G.xp,L:G.lvl.L,done:new Set((G.daily.get(P.to)||{done:[]}).done)}:null;
   try{const row=await api('/meals',{method:'POST',body:JSON.stringify({raw:d.raw,items:d.items,day:d.day,time:d.time,meal_type:d.meal_type,source:d.source,edited:!!d.edited})});
     if(row.day!==view)view=row.day;await refresh();loadRegs();
-    toast(`Saved · ${fmt(row.total_kcal)} kcal`,'Undo',()=>removeMeal(row.id));
+    let msg=`Saved · ${fmt(row.total_kcal)} kcal`;
+    if(before&&G){const gain=G.xp-before.xp,nd=((G.daily.get(P.to)||{}).done||[]).filter(id=>!before.done.has(id));
+      if(gain>0)msg+=` · +${fmt(gain)} XP`;
+      if(G.lvl.L>before.L){msg=`Level ${G.lvl.L}! · +${fmt(gain)} XP`;const lv=$('pills').querySelector('.lv');lv&&lv.classList.add('up')}
+      else if(nd.length)msg=`${QUESTS.find(q=>q.id===nd[0]).short} ✓ · +${fmt(gain)} XP`;
+      if(nd.length){newly=new Set(nd);qtab='done';renderQuests()}}
+    toast(msg,'Undo',()=>removeMeal(row.id));
   }catch(e){if(e.code!==401){toast("Couldn't save. Tap to retry",'Retry',()=>{draft={...d,saving:false};showCard()})}}
 }
 async function removeMeal(id){try{await api('/meals/'+encodeURIComponent(id),{method:'DELETE'});await refresh();toast('Entry removed')}catch(e){toast("Couldn't delete")}}
@@ -966,14 +1079,185 @@ $('onbin').addEventListener('click',async e=>{const b=e.target.closest('button')
 function keepOb(){const v=id=>$(id)?$(id).value.trim():undefined;if($('oname')){ob.name=v('oname');ob.by=v('oby');ob.h=v('oh');ob.w=v('ow')}}
 function openOnb(){ob.step=0;ob.name=ME&&ME.name||'';$('onb').classList.add('show');drawOnb()}
 $('gear').onclick=openSet;$('setdone').onclick=closeSet;
-$('scrim').onclick=()=>{if($('hsheet').classList.contains('show'))closeHealth();else if($('setsheet').classList.contains('show'))closeSet();else if($('scansheet').classList.contains('show'))closeScan();else if($('prodsheet').classList.contains('show')){$('prodsheet').classList.remove('show');$('scrim').classList.remove('show');prod=null}else if(draft&&!draft.loading)closeCard()};
+$('scrim').onclick=()=>{if($('shsheet').classList.contains('show'))closeShare();else if($('hsheet').classList.contains('show'))closeHealth();else if($('setsheet').classList.contains('show'))closeSet();else if($('scansheet').classList.contains('show'))closeScan();else if($('prodsheet').classList.contains('show')){$('prodsheet').classList.remove('show');$('scrim').classList.remove('show');prod=null}else if(draft&&!draft.loading)closeCard()};
 $('csv').onclick=async()=>{$('setmsg').textContent='Preparing…';
   try{const csv=await api('/export');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=`forkcast-${london().day}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);$('setmsg').textContent='Exported.'}
   catch(e){$('setmsg').textContent="Export didn't work."}};
 
+
+/* ---------- game layer: XP, levels, streaks, quests, ratings ----------
+   Everything is worked out from your daily history (forkcast-progress), so it's the same on every device.
+   Day 1 is the first day you logged food. Quests tick themselves from your logs and Apple Health. */
+const PROG=SB_URL+'/functions/v1/forkcast-progress';
+const STEP_GOAL=10000,TRAIN_GOAL=20,HABIT=66;
+let P=null,G=null,qtab='todo',rtab='now',openRs=null,newly=new Set();
+const PATH={
+  plate:'<circle cx="14" cy="12.5" r="7"/><circle cx="14" cy="12.5" r="3.6"/><path d="M4 4v5a1.6 1.6 0 0 0 3.2 0V4M5.6 9v11"/>',
+  drum:'<path d="M12 2.8c3.8 0 7.2 6 7.2 10.7a7.2 7.2 0 0 1-14.4 0C4.8 8.8 8.2 2.8 12 2.8z"/><path d="M8.6 14.2a3.4 3.4 0 0 0 3.4 3.4"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6"/>',
+  shoe:'<path d="M3 15.5c0-3.5.8-6.6 1.8-8.5l3.7.9c.6 2.1 2.4 3.6 5.6 4.2 3.6.7 6.9 1.6 6.9 4.2V18H3z"/><path d="M3 18h18M9.6 9.3l1.5-1.2M11.6 10.8l1.5-1.2"/>',
+  bell:'<path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+  scale:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 10.5a5 5 0 0 1 8 0M12 10.5l1.8-2.4"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.2l2 2 4-4"/>'};
+const svgI=(k,s=18,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATH[k]}</svg>`;
+const IC={
+  flame:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 2c.6 3.6 5.5 6.2 5.5 11.5a6 6 0 0 1-12 0c0-2.6 1.3-4.4 2.6-5.6.1 1.9 1 3 2.3 3.2C9.6 8 10.7 4.6 12.5 2z"/></svg>',
+  trophy:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>',
+  spark:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg>',
+  bolt:'<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4 14h7l-1 8 9.5-12h-7z"/></svg>',
+  check:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  rep:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
+  share:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'};
+const tgt=()=>({kcal:N(prefs.kcal_target)||2200,pro:N(prefs.protein_target_g)||140});
+const rowOf=d=>(P&&P.by.get(d))||null;
+const QUESTS=[
+  {id:'log',short:'3 meals logged',xp:30,art:'plate',col:'#ff6a3d',food:true,name:()=>'Log 3 meals',val:r=>N(r&&r.meals),goal:()=>3,txt:(v,g)=>`${fmt(v)} / ${g} logged`},
+  {id:'pro',short:'Protein hit',xp:40,art:'drum',col:'#93c2ae',food:true,name:T=>`Hit ${fmt(T.pro)} g protein`,val:r=>N(r&&r.protein_g),goal:T=>T.pro,txt:(v,g)=>`${fmt(v)} / ${fmt(g)} g`},
+  {id:'kcal',short:'Calories landed',xp:40,art:'target',col:'#e2b75a',food:true,name:T=>`Land ${fmt(T.kcal)} kcal`},
+  {id:'steps',short:'10k steps',xp:30,art:'shoe',col:'#8fa8d8',name:()=>'Walk 10k steps',val:r=>N(r&&r.steps),goal:()=>STEP_GOAL,txt:v=>`${fmt(v)} / 10,000`},
+  {id:'train',short:'Workout done',xp:40,art:'bell',col:'#c792ea',name:()=>`Train ${TRAIN_GOAL} mins`,val:r=>N(r&&r.workout_min),goal:()=>TRAIN_GOAL,txt:(v,g)=>`${fmt(v)} / ${g} min`},
+  {id:'weigh',short:'Weighed in',xp:10,art:'scale',col:'#b9a89a',name:()=>'Step on the scale',val:r=>r&&r.weight_kg!=null?1:0,goal:()=>1,txt:(v,g,r)=>v?`${N(r.weight_kg).toFixed(1)} kg`:'Not yet'}];
+// done / todo / missed / over, how far along (0–1) and the line under the title
+function qStatus(q,d){const r=rowOf(d),T=tgt(),past=d<P.to;
+  if(q.id==='kcal'){const kc=N(r&&r.kcal_in),m=N(r&&r.meals),lo=T.kcal*.85,hi=T.kcal*1.05,txt=`${fmt(kc)} / ${fmt(T.kcal)} kcal`;
+    if(kc>hi)return{st:past?'missed':'over',pct:1,txt:`${txt} · ${fmt(kc-T.kcal)} over`};
+    if(past)return m>=2&&kc>=lo?{st:'done',pct:1,txt:`${txt} · on target`}:{st:'missed',pct:kc/T.kcal,txt:m?`${txt} · under`:'Nothing logged'};
+    return{st:'todo',pct:kc/T.kcal,txt:kc>=lo?`${txt} · in range, locks in tonight`:txt}}
+  const v=q.val(r),g=q.goal(T),txt=q.txt(v,g,r);
+  return v>=g?{st:'done',pct:1,txt}:{st:past?'missed':'todo',pct:g?Math.min(1,v/g):0,txt}}
+const qDone=(q,d)=>qStatus(q,d).st==='done';
+function runEnd(pred,d){let n=0;while(d>=P.first&&pred(d)){n++;d=shift(d,-1)}return n}
+function qStreak(q,d){if(!qDone(q,d)){if(d!==P.to)return 0;d=shift(d,-1)}return runEnd(x=>qDone(q,x),d)}
+// difficulty = how often you've managed it over the last 4 weeks
+function qDiff(q){let n=0,h=0;for(let i=1;i<=28;i++){const d=shift(P.to,-i);if(d<(q.food?P.start:P.first))break;n++;if(qDone(q,d))h++}
+  if(n<5)return{lab:'New',lv:1};const r=h/n;return r>=.6?{lab:'Easy',lv:1}:r>=.25?{lab:'Medium',lv:2}:{lab:'Hard',lv:3}}
+// level L→L+1 costs 150 XP, +50 more for each level after
+function levelOf(xp){let L=1,need=150;while(xp>=need){xp-=need;L++;need=150+50*(L-1)}return{L,into:xp,need}}
+const logged=d=>N((rowOf(d)||{}).meals)>0;
+const boostOf=s=>s>1?Math.min(1.5,1+.05*(s-1)):1;
+function computeGame(){if(!P)return null;let s=0,best=0,xp=0;const daily=new Map();
+  for(let d=P.start;d<=P.to;d=shift(d,1)){s=logged(d)?s+1:0;best=Math.max(best,s);
+    let base=5*Math.min(6,N((rowOf(d)||{}).meals));const done=[];
+    for(const q of QUESTS)if(qDone(q,d)){base+=q.xp;done.push(q.id)}
+    const boost=boostOf(s),x=Math.round(base*boost);xp+=x;daily.set(d,{xp:x,boost,done})}
+  const streak=logged(P.to)?s:runEnd(logged,shift(P.to,-1));
+  return{xp,lvl:levelOf(xp),daily,streak,best}}
+const dayN=d=>P&&d>=P.start?Math.round((Date.parse(d)-Date.parse(P.start))/864e5)+1:null;
+
+/* ratings: 0–100 over seven complete days */
+const RATS=[
+  {id:'con',lab:'Consistency',col:'#ff6a3d',ic:'cal',how:()=>'How fully you log. Three or more entries a day scores 100.'},
+  {id:'fuel',lab:'Fuel',col:'#e2b75a',ic:'target',how:T=>`How close your calories land to ${fmt(T.kcal)} kcal, on days you logged two or more meals. 10% off scores 85.`},
+  {id:'pro',lab:'Protein',col:'#93c2ae',ic:'drum',how:T=>`Protein against your ${fmt(T.pro)} g target, on days you logged two or more meals.`},
+  {id:'move',lab:'Movement',col:'#8fa8d8',ic:'shoe',how:()=>'Daily steps against 10,000, from Apple Health.'},
+  {id:'train',lab:'Training',col:'#c792ea',ic:'bell',how:()=>'Workout minutes against the NHS guideline of 150 a week.'}];
+function windows(){const to=P.to,y=shift(to,-1),w={now:[shift(to,-7),y],ago:[shift(to,-14),shift(to,-8)],w1:null};
+  if(P.start<to){const e=shift(P.start,6);w.w1=[P.start,e<y?e:y]}return w}
+function rate(a,b){const T=tgt(),D=[];for(let d=a;d<=b;d=shift(d,1))D.push({d,r:rowOf(d)||{}});
+  const fd=D.filter(x=>x.d>=P.start),ld=fd.filter(x=>N(x.r.meals)>=2),av=v=>v.length?Math.round(avg(v)):null;
+  const sd=D.filter(x=>x.r.steps!=null),ad=D.filter(x=>x.r.steps!=null||x.r.active_kcal!=null);
+  return{con:av(fd.map(x=>Math.min(1,N(x.r.meals)/3)*100)),
+    fuel:av(ld.map(x=>Math.max(0,100-150*Math.abs(N(x.r.kcal_in)-T.kcal)/T.kcal))),
+    pro:av(ld.map(x=>Math.min(1,N(x.r.protein_g)/T.pro)*100)),
+    move:av(sd.map(x=>Math.min(1,N(x.r.steps)/STEP_GOAL)*100)),
+    train:ad.length?Math.min(100,Math.round(D.reduce((s,x)=>s+N(x.r.workout_min),0)*7/D.length/150*100)):null}}
+
+async function loadProgress(){if(!ME)return;
+  try{const d=await api(PROG);P={...d,by:new Map((d.rows||[]).map(r=>[dkey(r),r]))};P.first=d.rows&&d.rows.length?dkey(d.rows[0]):d.to;
+    if(d.prefs)prefs={...prefs,...d.prefs};renderGame()}catch(e){}}
+function renderGame(){G=computeGame();renderStrip();renderQuests();renderRating()}
+
+/* Today: streak pills, DAY n / 66, and the habit track */
+function renderStrip(){const el=$('gstrip');if(!G){el.hidden=true;return}el.hidden=false;
+  $('pills').innerHTML=`<button class="pill fire num" data-pill="streak" aria-label="Logging streak">${IC.flame}${G.streak}</button><button class="pill num" data-pill="best" aria-label="Best streak"><span class="ix">${IC.trophy}</span>${G.best}</button><button class="pill num" data-pill="xp" aria-label="XP earned"><span class="ix">${IC.spark}</span>${fmt(G.xp)}</button><button class="pill lv" data-pill="lvl" aria-label="Level ${G.lvl.L}"><span class="lbl">Lvl</span><b class="dsp num">${G.lvl.L}</b></button>`;
+  const n=dayN(view);
+  if(!n){$('dayh').innerHTML='';$('habit').innerHTML=`<div class="hcap">Before day 1. Your first log on ${esc(fmtDay(P.start))} started the count.</div>`;return}
+  $('dayh').innerHTML=`<span class="dsp n num">DAY ${n}</span>${n<=HABIT?`<span class="dsp of num">/ ${HABIT}</span>`:''}`;
+  let bar='';for(let i=0;i<HABIT;i++){const d=shift(P.start,i);bar+=`<i class="${d>P.to?'':logged(d)?'on':'miss'}"></i>`}
+  const days=[...Array(Math.min(dayN(P.to),HABIT)).keys()].filter(i=>logged(shift(P.start,i))).length;
+  $('habit').innerHTML=`<div class="hbar" aria-hidden="true">${bar}</div><div class="hcap num">${n>HABIT?'66 days done. Logging is a habit now.':`Logged <b>${days} of ${Math.min(dayN(P.to),HABIT)}</b> days · habits take about 66 days to stick`}</div>`}
+$('pills').addEventListener('click',e=>{const b=e.target.closest('[data-pill]');if(!b||!G)return;const k=b.dataset.pill,L=G.lvl;
+  if(k==='streak')toast(G.streak?`${G.streak}-day logging streak · ${boostOf(G.streak+(logged(P.to)?0:1))>1?`${boostOf(G.streak+(logged(P.to)?0:1)).toFixed(2).replace(/0$/,'')}× XP boost`:'log tomorrow to start a boost'}`:'Log something today to start a streak');
+  if(k==='best')toast(`Best logging streak: ${G.best} day${G.best===1?'':'s'}`);
+  if(k==='xp')toast(`${fmt(G.xp)} XP · ${fmt(L.need-L.into)} to level ${L.L+1}`);
+  if(k==='lvl'){setTab('home');setTimeout(()=>$('rate').scrollIntoView({behavior:'smooth',block:'start'}),60)}});
+
+/* quests */
+function questCard(q,s,d){const st=qStreak(q,d),df=qDiff(q),fresh=newly.has(q.id);
+  return`<li class="quest ${s.st}${fresh?' fresh':''}" style="--qc:${q.col}"><span class="qart" aria-hidden="true">${svgI(q.art,128,1.3)}</span>
+  ${st?`<span class="qstreak num">${IC.flame}${st}d</span>`:`<span class="qnew">${s.st==='done'?'First one':'No streak yet'}</span>`}
+  <div class="qt2 dsp">${esc(q.name(tgt()))}</div>
+  <div class="qmeta num"><span>${IC.rep}Daily</span><span class="l${df.lv}"><span class="bars"><i></i><i></i><i></i></span>${df.lab}</span><span>${esc(s.txt)}</span></div>
+  <div class="qbar"><i style="width:${Math.round(Math.min(1,s.pct)*100)}%"></i></div>
+  <span class="qxp num">+${q.xp} XP</span><span class="qbox" role="img" aria-label="${s.st==='done'?'Done':'Not done yet'}">${s.st==='done'?IC.check:''}</span></li>`}
+function renderQuests(user){const el=$('quests');if(!G){el.hidden=true;return}el.hidden=false;
+  const d=view,isToday=d===P.to,L=QUESTS.map(q=>({q,s:qStatus(q,d)}));
+  const gr={todo:L.filter(x=>x.s.st==='todo'),done:L.filter(x=>x.s.st==='done'),missed:L.filter(x=>x.s.st==='missed'||x.s.st==='over')};
+  const tabs=isToday?['todo','done'].concat(gr.missed.length?['missed']:[]):['done','missed'];
+  if(!tabs.includes(qtab))qtab=tabs[0];
+  if(!user&&!gr[qtab].length){const f=tabs.find(k=>gr[k].length);if(f)qtab=f}
+  $('qtabs').innerHTML=tabs.map(k=>`<button class="qt" data-qt="${k}" aria-pressed="${k===qtab}">${({todo:'To-do',done:'Done',missed:'Missed'})[k]}<small class="num">${gr[k].length}</small></button>`).join('');
+  const dx=G.daily.get(d);
+  $('qsum').innerHTML=dx?`<span><b class="num">+${fmt(dx.xp)} XP</b> ${isToday?'today so far':'earned'}</span>${dx.boost>1?`<span class="boost num">${IC.bolt}Boost ${dx.boost.toFixed(2).replace(/0$/,'')}×</span>`:''}`:'<span>Quests earn XP from day 1</span>';
+  const list=gr[qtab],E={todo:['Every quest done','Big day. Nothing left but to keep it.'],done:isToday?['Nothing done yet','They tick themselves as your logs and Apple Health come in.']:['No quests done this day',''],missed:['Nothing missed','']}[qtab];
+  $('qlist').innerHTML=list.length?list.map(({q,s})=>questCard(q,s,d)).join(''):`<li class="qempty"><b>${E[0]}</b>${E[1]}</li>`;
+  newly=new Set()}
+$('qtabs').addEventListener('click',e=>{const b=e.target.closest('[data-qt]');if(!b)return;qtab=b.dataset.qt;renderQuests(true)});
+
+/* Home: your rating */
+function renderRating(){const el=$('rate');if(!G){el.hidden=true;return}el.hidden=false;
+  const L=G.lvl,on=Math.floor(L.into/L.need*20),w=windows(),cur=w[rtab]||w.now,R=rate(...cur),Rp=rtab==='now'?rate(...w.ago):null,T=tgt();
+  el.innerHTML=`<div class="rtop"><h2 class="dsp">Your rating</h2><span class="lbl num">Day ${dayN(P.to)||1}</span></div>
+  <div class="rtabs">${[['now','Now'],['ago','A week ago'],['w1','Week 1']].map(([k,t])=>`<button data-rt="${k}" aria-pressed="${k===rtab}"${w[k]?'':' disabled'}>${t}</button>`).join('')}</div>
+  <div class="lvcard"><div class="lvbox"><b class="dsp num">${L.L}</b><span class="lbl">Level</span></div><div class="xpbox"><b class="dsp num">${fmt(G.xp)}</b><span class="lbl">XP earned</span></div>
+    <div class="segs" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div><div class="tonext num">${fmt(L.need-L.into)} XP to level ${L.L+1}</div></div>
+  <div class="rcap num">${esc(fmtDay(cur[0]))} – ${esc(fmtDay(cur[1]))}${rtab==='now'?' · arrows compare with the week before':''}</div>
+  <ul class="rstats">${RATS.map(s=>{const v=R[s.id],p=Rp?Rp[s.id]:null,dl=v!=null&&p!=null?v-p:null;
+    const dh=dl==null?'':Math.abs(dl)<1?'<span class="rd eq">–</span>':`<span class="rd ${dl>0?'up':'dn'} num">${dl>0?'▲':'▼'} ${Math.abs(dl)}</span>`;
+    return`<li><button class="rs" data-rs="${s.id}" aria-expanded="${openRs===s.id}"><span class="ri" style="color:${s.col}">${svgI(s.ic)}</span><span class="lbl">${s.lab}</span>${dh}<b class="dsp num${v==null?' nil':''}">${v==null?'—':v}</b></button>${openRs===s.id?`<div class="rhow">${esc(s.how(T))}${v==null?' No data for these days yet.':''}</div>`:''}</li>`}).join('')}</ul>
+  <button class="sharebar" id="shareP" type="button"><span style="color:var(--acc)">${IC.share}</span><span><b>Share your progress</b><small>Make an image of your level and rating</small></span><em>Share</em></button>`}
+$('rate').addEventListener('click',e=>{const t=e.target.closest('[data-rt]'),s=e.target.closest('[data-rs]');
+  if(t&&!t.disabled){rtab=t.dataset.rt;renderRating();return}
+  if(s){openRs=openRs===s.dataset.rs?null:s.dataset.rs;renderRating();return}
+  if(e.target.closest('#shareP'))openShare()});
+
+/* share image: drawn on a canvas, previewed in a sheet, then shared with a second tap (iOS needs a fresh tap) */
+let shareFile=null;
+function rr(x,X,Y,w,h,r,c){x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fillStyle=c;x.fill()}
+async function drawShare(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  try{await Promise.all([document.fonts.load('800 100px Archivo'),document.fonts.load('700 40px Figtree')])}catch(e){}
+  const D='Archivo, Figtree, sans-serif',ink='#f5ede4',mute='#a69688',sp=v=>{try{x.letterSpacing=v}catch(e){}};
+  try{x.fontStretch='expanded'}catch(e){}
+  x.fillStyle='#14110f';x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(W,0,0,W,0,950);g.addColorStop(0,'rgba(255,106,61,.40)');g.addColorStop(1,'rgba(255,106,61,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(0,H,0,0,H,850);g.addColorStop(0,'rgba(147,194,174,.18)');g.addColorStop(1,'rgba(147,194,174,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.textBaseline='alphabetic';x.font='800 46px Figtree, sans-serif';x.fillStyle=ink;x.fillText('fork',80,118);const mw=x.measureText('fork').width;x.fillStyle='#ff6a3d';x.fillText('cast',80+mw,118);
+  const n=dayN(P.to)||1;x.font=`800 168px ${D}`;x.fillStyle=ink;x.fillText(`DAY ${n}`,72,318);const dw=x.measureText(`DAY ${n}`).width;
+  if(n<=HABIT){x.font=`800 60px ${D}`;x.fillStyle=mute;x.fillText(`/ ${HABIT}`,72+dw+18,318)}
+  g=x.createLinearGradient(80,380,340,600);g.addColorStop(0,'#ff8a5c');g.addColorStop(.6,'#ff6a3d');g.addColorStop(1,'#e8501f');rr(x,80,372,250,230,30,g);
+  x.fillStyle='#fff';x.font=`800 124px ${D}`;x.fillText(String(G.lvl.L),110,512);sp('6px');x.font='700 26px Figtree, sans-serif';x.fillText('LEVEL',114,566);sp('0px');
+  x.textAlign='right';x.fillStyle=ink;x.font=`800 96px ${D}`;x.fillText(fmt(G.xp),W-80,500);sp('6px');x.font='700 26px Figtree, sans-serif';x.fillStyle=mute;x.fillText('XP EARNED',W-80,552);sp('0px');
+  const on=Math.floor(G.lvl.into/G.lvl.need*20),gap=8,sw=(W-160-19*gap)/20;for(let i=0;i<20;i++)rr(x,80+i*(sw+gap),640,sw,22,5,i<on?'#ff6a3d':'#28211d');
+  x.textAlign='center';x.fillStyle=mute;x.font='600 28px Figtree, sans-serif';x.fillText(`${fmt(G.lvl.need-G.lvl.into)} XP to level ${G.lvl.L+1}`,W/2,708);
+  const R=rate(...windows().now);let y=820;
+  for(const s of RATS){x.fillStyle='#352c27';x.fillRect(80,y-74,W-160,2);x.textAlign='left';sp('5px');x.fillStyle=s.col;x.font='700 28px Figtree, sans-serif';x.fillText(s.lab.toUpperCase(),80,y);sp('0px');
+    x.textAlign='right';x.fillStyle=R[s.id]==null?'#4a3d35':ink;x.font=`800 80px ${D}`;x.fillText(R[s.id]==null?'—':String(R[s.id]),W-80,y+14);y+=96}
+  x.textAlign='left';x.fillStyle=mute;x.font='600 28px Figtree, sans-serif';x.fillText(`${G.streak}-day logging streak · best ${G.best} · rating over the last 7 days`,80,H-72);
+  return new Promise(ok=>c.toBlob(b=>ok(b),'image/png'))}
+async function openShare(){$('shimg').removeAttribute('src');$('shgo').disabled=true;$('scrim').classList.add('show');$('shsheet').classList.add('show');
+  const b=await drawShare();if(!b){toast("Couldn't make the image");return}
+  shareFile=new File([b],`forkcast-day-${dayN(P.to)||1}.png`,{type:'image/png'});$('shimg').src=URL.createObjectURL(b);$('shgo').disabled=false;
+  $('shgo').textContent=navigator.canShare&&navigator.canShare({files:[shareFile]})?'Share':'Save image'}
+function closeShare(){$('shsheet').classList.remove('show');$('scrim').classList.remove('show')}
+$('shsheet').addEventListener('click',async e=>{const b=e.target.closest('[data-sh]');if(!b)return;
+  if(b.dataset.sh==='close'){closeShare();return}
+  if(!shareFile)return;
+  if(navigator.canShare&&navigator.canShare({files:[shareFile]})){try{await navigator.share({files:[shareFile],title:'My Forkcast progress'});closeShare()}catch(x){}return}
+  const a=document.createElement('a');a.href=$('shimg').src;a.download=shareFile.name;document.body.appendChild(a);a.click();a.remove()});
+
 /* ---------- boot ---------- */
 let started=false;
-function startApp(){if(started){refresh();loadRegs();return}started=true;render();markPer();setTab(tab);loadRegs()}
+function startApp(){if(started){refresh();loadRegs();return}started=true;render();markPer();setTab(tab);loadRegs();loadProgress()}
 async function boot(){
   const ss=await session();
   if(!ss&&!token){showGate();return}
