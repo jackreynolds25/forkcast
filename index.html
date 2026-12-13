@@ -1356,7 +1356,7 @@ function smokeStatus(d){const L=smkLimit(d);if(L==null)return{st:'na',pct:0,txt:
   return{st:'todo',pct:left,txt:L===0?(c?'':'None so far · locks in tonight'):`${c} / ${L} · ${L-c} left, locks in tonight`}}
 const allQuests=()=>SMK()?[...QUESTS,SMOKEQ]:QUESTS;
 const qXp=(q,d)=>typeof q.xp==='function'?q.xp(d):q.xp;
-const hhm=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m}m`};
+const hhm=ms=>{if(ms<6e4)return'under a minute';const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m}m`};
 // NHS: what happens when you quit (nhs.uk quit smoking timeline; 28 days from Stoptober)
 const MILES=[[20,'20 minutes','Your pulse starts returning to normal'],[480,'8 hours','Oxygen recovering, carbon monoxide halved'],[2880,'48 hours','Carbon monoxide flushed out, taste and smell improving'],
   [4320,'72 hours','Breathing easier, energy increasing'],[20160,'2 weeks','Circulation improving (2 to 12 weeks)'],[40320,'28 days','Five times more likely to quit for good'],
@@ -1405,7 +1405,7 @@ async function delSmoke(id){try{await api(PROG+'/smokes/'+encodeURIComponent(id)
 const NUMW={a:1,an:1,another:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,'a couple of':2,couple:2};
 function smokeFrom(t){const re=/\b(?:(a couple of|couple|another|an|a|one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+)?(?:more\s+)?(?:roll[- ]?ups?|rollies|rollie|rolly|cigs?|cigarettes?|fags?|smokes?)\b/gi;
   let n=0;const rest=t.replace(re,(m,q)=>{q=(q||'a').toLowerCase();n+=NUMW[q]||parseInt(q,10)||1;return ' '});if(!n)return null;
-  const food=rest.replace(/\b(and|then|also|had|have|i|i've|ive|just|with|plus|another|smoked|after|that|a|an)\b|[,.!&+]/gi,' ').trim();
+  const food=rest.replace(/\b(and|then|also|had|have|i|i've|ive|just|with|plus|another|smoked|after|before|that|a|an|my|now|today|earlier|this|morning|afternoon|evening|tonight|breakfast|lunch|dinner|tea|work|the|at|on|in|outside|break)\b|[,.!&+\d:]/gi,' ').trim();
   return{n:Math.min(20,n),rest:food?rest.replace(/\s+/g,' ').replace(/^\s*(and|,)\s*|\s*(and|,)\s*$/gi,'').trim():''}}
 
 /* Home analytics */
@@ -1413,12 +1413,12 @@ function renderSmokeHome(){const el=$('smkHome'),s=SMK();if(!s||!P||!S){el.hidde
   const first=P.smokes.length?P.smokes.reduce((a,x)=>x.day<a?x.day:a,P.smokes[0].day):s.plan_start,t0=first<s.plan_start?first:s.plan_start;
   const from=S.from>t0?S.from:t0,days=[];for(let d=from;d<=S.to;d=shift(d,1))days.push(d);
   const full=days.filter(d=>d<S.to),tot=days.reduce((a,d)=>a+smkN(d),0),av=full.length?full.reduce((a,d)=>a+smkN(d),0)/full.length:null,base=s.baseline==null?null:N(s.baseline);
-  const vs=av!=null&&base?Math.round((av-base)/base*100):null,saved=base!=null?(base*days.length-tot)*costPer():null;
+  const vs=av!=null&&base?Math.round((av-base)/base*100):null,saved=base!=null&&full.length?(base*full.length-full.reduce((a,d)=>a+smkN(d),0))*costPer():null;
   $('skLg').textContent=`Since ${fmtDay(from)}${from>S.from?' (when you started tracking)':''}. Tap the chart for a day.`;
   $('skK').innerHTML=`<div><span>Average a day</span><b>${av==null?'—':av.toFixed(1)}</b><small class="${vs==null?'':vs<=0?'good':'bad'}">${vs==null?(base==null?'set your usual in Settings':'needs a full day'):`${vs<=0?'▼':'▲'} ${Math.abs(vs)}% vs your usual ${Math.round(base)}`}</small></div>
-    <div><span>Nicotine a day</span><b>${av==null?'—':'~'+(av*N(s.nicotine_mg)).toFixed(1)}<small> mg</small></b><small>${fmt(tot*N(s.nicotine_mg))} mg in total</small></div>
-    <div><span>Spent</span><b>£${(tot*costPer()).toFixed(2)}</b><small>${fmt(tot)} roll-up${tot===1?'':'s'} · ${((tot*N(s.rollup_g))/Math.max(1,N(s.pouch_g))).toFixed(1)} pouches</small></div>
-    <div><span>Saved vs your usual</span><b class="${saved==null?'':saved>=0?'good':'bad'}">${saved==null?'—':(saved<0?'−':'')+'£'+Math.abs(saved).toFixed(2)}</b><small>${saved==null?'set your usual in Settings':`over ${days.length} day${days.length===1?'':'s'}`}</small></div>`;
+    <div><span>Nicotine a day</span><b>${av==null?'—':'~'+(av*N(s.nicotine_mg)).toFixed(1)+'<small> mg</small>'}</b><small>${fmt(tot*N(s.nicotine_mg))} mg in total</small></div>
+    <div><span>Spent</span><b>£${(tot*costPer()).toFixed(2)}</b><small>${fmt(tot)} roll-up${tot===1?'':'s'} · ${(tot*N(s.rollup_g)).toFixed(1)} g of tobacco</small></div>
+    <div><span>Saved vs your usual</span><b class="${saved==null?'':saved>=0?'good':'bad'}">${saved==null?'—':(saved<0?'−':'')+'£'+Math.abs(saved).toFixed(2)}</b><small>${base==null?'set your usual in Settings':saved==null?'counts once a full day is done':`over ${full.length} full day${full.length===1?'':'s'}`}</small></div>`;
   // when: by hour
   const hrs=Array(24).fill(0);for(const x of P.smokes)if(x.day>=from&&x.day<=S.to)hrs[+new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'numeric',hour12:false}).format(new Date(x.ts))%24]+=N(x.n);
   const mx=Math.max(...hrs),pk=hrs.map((v,i)=>[v,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);
@@ -1429,7 +1429,7 @@ function renderSmokeHome(){const el=$('smkHome'),s=SMK();if(!s||!P||!S){el.hidde
     return`<li class="${ok?'ok':nx?'nx':''}"><i>${ok?IC.check.replace(/width="17" height="17"/,'width="11" height="11"'):''}</i><span><b>${m[1]}</b>${esc(m[2])}${nx?` · ${hhm(m[0]*6e4-ms)} to go`:''}</span></li>`}).join('')}</ul>`;
   // hero line
   const today=smkN(P.to),Lt=smkLimit(P.to);
-  $('insS').innerHTML=`<li class="s">${av!=null&&base?`Roll-ups <b>${av.toFixed(1)} a day</b>, ${vs<=0?`<b>${Math.abs(vs)}% down</b> on`:`<b>${vs}% up</b> on`} your usual ${Math.round(base)}`:`Roll-ups: <b>${today}</b> today${Lt!=null?` of ${Lt}`:''}`}${ms!=null&&ms>864e5?` · smoke-free for <b>${hhm(ms)}</b>`:''}</li>`;
+  $('insS').innerHTML=`<li class="s">${av!=null&&base?`Roll-ups <b>${av.toFixed(1)} a day</b>, ${vs<=0?`<b>${Math.abs(vs)}% down</b> on`:`<b>${vs}% up</b> on`} your usual ${Math.round(base)}`:`Roll-ups today: <b>${today}${Lt!=null?` of ${Lt}`:''}</b>`}${ms!=null&&ms>864e5?` · smoke-free for <b>${hhm(ms)}</b>`:''}</li>`;
   drawSmk($('cSmk'))}
 function drawSmk(el){const s=SMK();if(!s||!S||!P||$('vHome').hidden)return;el._w=Math.round(el.getBoundingClientRect().width);const W=el.clientWidth,H=el.clientHeight;if(!W)return;scrubbable(el);
   const first=P.smokes.length?P.smokes.reduce((a,x)=>x.day<a?x.day:a,P.smokes[0].day):s.plan_start,t0=first<s.plan_start?first:s.plan_start,from=S.from>t0?S.from:t0;
