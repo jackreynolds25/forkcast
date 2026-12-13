@@ -240,6 +240,7 @@ body.home .daynav{visibility:hidden}
 .ins li{font-size:15px;line-height:1.35;padding-left:16px;position:relative}
 .ins li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .ins li.p::before{background:var(--pro)}
+.ins li.s::before{background:#8fa8d8}
 .ins b{font-weight:700}
 .per{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}
 .per .chip{text-transform:none;padding:6px 0}
@@ -380,6 +381,60 @@ body.home .daynav{visibility:hidden}
 .sharebar small{color:var(--mute);font-size:12px}
 .sharebar em{font-style:normal;color:var(--acc);font-weight:700}
 .shs img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;background:var(--bg);margin:12px 0 14px}
+
+/* ---------- roll-ups ---------- */
+.smk{background:radial-gradient(90% 130% at 100% 0%,rgba(143,168,216,.16),transparent 60%),var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:0 0 18px}
+.sk-top{display:flex;align-items:center;gap:8px;min-height:24px}
+.sk-top .lbl{margin-right:auto}
+.sk-plan{font-size:12px;font-weight:600;color:var(--mute);background:var(--card2);border-radius:999px;padding:2px 9px}
+.sk-main{display:flex;align-items:center;gap:12px;margin-top:6px}
+.sk-main>div{flex:1}
+.sk-n{font-size:52px;line-height:1}
+.sk-of{font-size:20px;color:var(--mute);margin-left:6px}
+.sk-sub{font-size:14px;color:var(--mute);margin-top:4px}
+.sk-sub.over{color:#ff8a6b}
+.sk-add{width:76px;height:76px;border-radius:22px;background:var(--ink);color:var(--bg);display:grid;place-content:center;font-family:Archivo,Figtree,sans-serif;font-stretch:118%;font-weight:800;font-size:26px;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .12s}
+.sk-add small{font-family:Figtree,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;margin-top:3px}
+.sk-add:active{transform:scale(.93)}
+.sk-pips{display:flex;gap:4px;margin:12px 0 2px}
+.sk-pips i{flex:1;height:8px;border-radius:3px;background:var(--card2);max-width:34px}
+.sk-pips i.on{background:#8fa8d8}
+.sk-pips i.ov{background:#ff8a6b}
+.sk-facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.sk-facts b{color:var(--ink);font-weight:600}
+.sk-mile{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.sk-mile b{color:var(--ink)}
+.sk-mile .mb{height:5px;border-radius:5px;background:var(--card2);margin-top:8px;overflow:hidden}
+.sk-mile .mb i{display:block;height:100%;background:linear-gradient(90deg,#8fa8d8,var(--pro));border-radius:5px}
+.sk-times{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sk-times button{font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 10px;min-height:30px}
+.sk-times button.arm{color:#ff8a6b;border-color:#ff8a6b}
+.sk-at{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mute)}
+.sk-at input{font-size:16px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rchip.smk i{background:#8fa8d8}
+.skk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.skk div{background:var(--bg);border-radius:12px;padding:9px 11px}
+.skk span{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.skk b{font-family:Archivo,Figtree,sans-serif;font-stretch:118%;font-size:21px;font-weight:800;display:block;line-height:1.2}
+.skk small{font-size:11px;color:var(--mute)}
+.skk .good{color:#7fd18b}.skk .bad{color:#ff8a6b}
+.hrs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:70px}
+.hrs i{display:block;border-radius:2px 2px 0 0;background:#8fa8d8;opacity:.85;min-height:2px}
+.hrs i.pk{background:#ff8a6b;opacity:1}
+.hrl{display:grid;grid-template-columns:repeat(4,1fr);font-size:10px;color:var(--mute);margin-top:4px}
+.mlist{list-style:none;margin:6px 0 0;padding:0}
+.mlist li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.mlist li:first-child{border-top:0}
+.mlist li i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);margin-top:1px;display:grid;place-items:center}
+.mlist li.ok{color:var(--ink)}
+.mlist li.ok i{background:var(--pro);border-color:var(--pro);color:var(--bg)}
+.mlist li b{display:block;font-weight:700;color:var(--ink)}
+.mlist li.nx i{border-color:#8fa8d8}
+.smkh h4{margin:16px 0 8px}
+.set .chips{display:flex;flex-wrap:wrap;gap:8px}
+.set .chip{text-transform:none}
+.set .r3{display:flex;align-items:center;gap:8px}.set .r3 input{flex:1}
+.skprev{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink)!important;margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -397,6 +452,7 @@ body.home .daynav{visibility:hidden}
     <div class="hi" id="hiT">Hello</div>
     <div class="hdate" id="hiD"></div>
     <ul class="ins" id="ins"></ul>
+    <ul class="ins" id="insS" style="margin-top:7px"></ul>
   </section>
   <section class="rate" id="rate" hidden></section>
   <div class="per" id="per"><button class="chip" data-p="7">7D</button><button class="chip" data-p="30">30D</button><button class="chip" data-p="90">90D</button><button class="chip" data-p="365">1Y</button><button class="chip" data-p="all">All</button></div>
@@ -407,6 +463,7 @@ body.home .daynav{visibility:hidden}
     <div class="lg" id="wLg"></div>
   </section>
   <section class="kpis" id="kpis"></section>
+  <section class="chart smkh" id="smkHome" hidden><h3>Roll-ups</h3><div class="lg" id="skLg"></div><div class="skk num" id="skK"></div><div class="fig" id="cSmk"></div><h4 class="lbl">When you smoke</h4><div class="hrs" id="skHrs"></div><div class="hrl"><span>00</span><span>06</span><span>12</span><span>18</span></div><div class="lg" id="skHrsLg" style="margin-top:6px"></div><h4 class="lbl">Since your last roll-up</h4><div id="skMiles"></div></section>
   <section class="chart"><h3>Energy</h3><div class="lg" id="eLg"></div><div class="fig" id="cEnergy"></div></section>
   <section class="chart"><h3>Activity calendar</h3><div class="lg" id="hLg">Active calories each day</div><div class="fig heat" id="cHeat"></div><div class="hk"><span>Less</span><i style="opacity:.15"></i><i style="opacity:.35"></i><i style="opacity:.55"></i><i style="opacity:.8"></i><i></i><span>More</span></div></section>
   <section class="chart"><h3>Your week</h3><div class="lg" id="dLg">Average steps by day</div><div class="dow" id="cDow"></div></section>
@@ -427,6 +484,7 @@ body.home .daynav{visibility:hidden}
   </div>
 </section>
 <div class="stats num" id="stats"></div>
+<section class="smk" id="smkcard" hidden></section>
 <section class="quests" id="quests" hidden><div class="qhead"><h2 class="dsp">Quests</h2><div class="qtabs" id="qtabs"></div></div><div class="qsum" id="qsum"></div><ul class="qlist" id="qlist"></ul></section>
 <section class="cards" id="cards"></section>
 <div class="secth" id="mealsh">Meals</div>
@@ -458,6 +516,9 @@ body.home .daynav{visibility:hidden}
   <h3>Apple Health</h3>
   <div id="hstatus" style="font-size:14px;color:var(--mute);margin:6px 0 8px"></div>
   <button class="btn" id="hopen" type="button" style="width:100%">Connect Apple Health</button>
+  <h3>Roll-ups</h3>
+  <div id="smkstat" style="font-size:14px;color:var(--mute);margin:6px 0 8px"></div>
+  <button class="btn" id="smkopen" type="button" style="width:100%">Track roll-ups</button>
   <div class="team" id="team"></div>
   <h3>Account</h3>
   <div id="acct" style="font-size:14px;color:var(--mute);margin:6px 0 8px"></div>
@@ -474,6 +535,22 @@ body.home .daynav{visibility:hidden}
   <div class="acts" style="margin-top:12px"><button class="btn" id="scanx" type="button">Close</button></div>
 </div>
 <div class="sheet prod" id="prodsheet" role="dialog" aria-label="Product"></div>
+<div class="sheet set" id="smksheet" role="dialog" aria-label="Roll-ups">
+  <h2 style="margin:0">Roll-ups</h2>
+  <p style="margin:6px 0 0">Log each one with a tap, or just say it (“had a rollie”). Forkcast turns your daily limit into a quest and tracks nicotine, money and your NHS quit milestones.</p>
+  <label for="skBase">Roll-ups a day right now</label><input id="skBase" type="number" inputmode="decimal" min="0" max="80" placeholder="e.g. 10">
+  <label>Plan</label><div class="chips" id="skMode"><button type="button" class="chip" data-m="cut">Cut down gradually</button><button type="button" class="chip" data-m="quit">Quit on a date</button><button type="button" class="chip" data-m="track">Just track</button></div>
+  <div id="skCut"><label>Lower the limit by one every</label><div class="chips" id="skStep"><button type="button" class="chip" data-st="3">3 days</button><button type="button" class="chip" data-st="5">5 days</button><button type="button" class="chip" data-st="7">week</button><button type="button" class="chip" data-st="14">2 weeks</button></div></div>
+  <div id="skQuit"><label for="skQD">Quit date</label><input id="skQD" type="date"></div>
+  <p class="skprev" id="skPrev"></p>
+  <label>Your tobacco</label><div class="r3"><span>£</span><input id="skPrice" type="number" inputmode="decimal" step="0.01" aria-label="Pouch price"><span>for</span><input id="skPg" type="number" inputmode="decimal" aria-label="Pouch size in grams"><span>g</span></div>
+  <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="skRg">Tobacco per roll-up (g)</label><input id="skRg" type="number" inputmode="decimal" step="0.05"></div><div><label for="skMg">Nicotine per roll-up (mg)</label><input id="skMg" type="number" inputmode="decimal" step="0.1"></div></div>
+  <p id="skEach"></p>
+  <p>Defaults: a 30 g pouch of Amber Leaf at £27.95 (Tesco), 0.5 g a roll-up (the UK average) and about 1 mg of nicotine absorbed per cigarette (roll-ups often deliver more).</p>
+  <p>Free help to stop: your local NHS Stop Smoking Service and the NHS Quit Plan at <a href="https://www.nhs.uk/better-health/quit-smoking/" target="_blank" rel="noopener" style="color:var(--acc)">nhs.uk/better-health/quit-smoking</a>.</p>
+  <div class="acts" style="margin-top:16px"><button class="btn" id="skOff" type="button">Close</button><button class="btn pri" id="skSave" type="button">Save</button></div>
+  <p id="skMsg" style="color:var(--acc)"></p>
+</div>
 <div class="sheet shs" id="shsheet" role="dialog" aria-label="Share your progress"><h2 style="margin:0;font-size:20px">Share your progress</h2><img id="shimg" alt="Your Forkcast level and rating"><div class="acts"><button class="btn" type="button" data-sh="close">Close</button><button class="btn pri" type="button" id="shgo" data-sh="go">Share</button></div></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button id="tbtn"></button></div>
 <div class="gate" id="gate">
@@ -734,12 +811,12 @@ function drawHR(el){el._w=Math.round(el.getBoundingClientRect().width);const W=e
 function renderHome(){if(!S)return;markPer();byDay=new Map(S.rows.map(r=>[dkey(r),r]));
   const cur=stats(dayList(S.from,S.to)),prev=S.prevFrom?stats(dayList(S.prevFrom,shift(S.from,-1))):stats([]);
   const trw=weightSeries().filter(p=>p.day>=S.from);
-  renderHero(cur,prev,trw);if(G)renderRating();renderWeightHead(trw);renderKpis(cur,prev);
+  renderHero(cur,prev,trw);if(G){renderRating();renderSmokeHome()}renderWeightHead(trw);renderKpis(cur,prev);
   const hd=dayList(S.from,S.to).filter(x=>burnOf(x.r)!=null).length;
   $('hnote').innerHTML=hd===0?`<div class="note">No Apple Health data in this period yet. Check the Health Auto Export automations are switched on.</div>`:'';
   drawAll();drawDow();drawWk();animNext=false}
-function drawAll(){if(!S||$('vHome').hidden)return;drawWeight($('cWeight'));drawEnergy($('cEnergy'));drawHeat($('cHeat'));drawHR($('cHR'))}
-let rzT=null;const figRO=new ResizeObserver(es=>{if(es.some(e=>Math.round(e.contentRect.width)!==e.target._w)){clearTimeout(rzT);rzT=setTimeout(drawAll,80)}});for(const id of['cWeight','cEnergy','cHeat','cHR'])figRO.observe($(id));
+function drawAll(){if(!S||$('vHome').hidden)return;if(G)drawSmk($('cSmk'));drawWeight($('cWeight'));drawEnergy($('cEnergy'));drawHeat($('cHeat'));drawHR($('cHR'))}
+let rzT=null;const figRO=new ResizeObserver(es=>{if(es.some(e=>Math.round(e.contentRect.width)!==e.target._w)){clearTimeout(rzT);rzT=setTimeout(drawAll,80)}});for(const id of['cWeight','cEnergy','cHeat','cHR','cSmk'])figRO.observe($(id));
 
 /* ---------- activity + body cards ---------- */
 function spark(s){if(!s||s.length<2)return'';const vs=s.map(p=>N(p.v)),mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1;
@@ -788,7 +865,7 @@ function render(){
   $('stats').innerHTML=`<span>Carbs <b>${fmt(t.carbs_g)} g</b></span><span>Fat <b>${fmt(t.fat_g)} g</b></span><span>Fibre <b>${fmt(t.fibre_g)} g</b></span>${t.alcohol_units?`<span>Alcohol <b>${t.alcohol_units} u</b></span>`:''}`;
   $('dayl').textContent=dayLabel(view);$('next').disabled=view>=london().day;
   renderCards(t);
-  if(G){renderStrip();renderQuests()}
+  if(G){renderStrip();renderQuests();renderSmokeCard()}
   if(!meals.length){$('tl').innerHTML=`<li class="empty"><b>${view===london().day?'Nothing logged yet today':'Nothing logged this day'}</b>Tap the mic and say what you ate.</li>`;return}
   $('tl').innerHTML=meals.map(m=>{const its=m.items||[],open=openId===m.id;
     return`<li class="entry"><button class="erow" data-open="${esc(m.id)}" aria-expanded="${open}"><span class="etime num">${esc(hhmm(m.eaten_at))}</span><span class="ebody"><span class="etype">${esc(m.meal_type)}</span><span class="enames">${esc(its.map(i=>i.name).join(', ')||m.raw_text)}</span></span><span class="ekcal num">${fmt(m.total_kcal)}${m.confidence!=='high'?'<span class="est">est.</span>':''}</span></button>
@@ -805,6 +882,7 @@ function errMsg(e){return e&&e.message&&/not set/.test(e.message)?'Setup needed:
 async function submitText(text,source='typed'){
   text=text.trim();if(!text)return;
   $('inp').value='';grow();inp.blur();
+  if(typeof SMK==='function'&&SMK()){const m=smokeFrom(text);if(m){addSmoke(m.n,null,source==='voice'?'voice':'typed');if(!m.rest)return;text=m.rest}}
   draft={raw:text,loading:'Working it out…',source};showCard();
   try{draft=await api('/parse',{method:'POST',body:JSON.stringify({text,source})})}catch(e){if(e.code===401)return closeCard();draft={raw:text,source,error:errMsg(e)}}
   drawCard();
@@ -865,7 +943,7 @@ async function save(){
     if(before&&G){const gain=G.xp-before.xp,nd=((G.daily.get(P.to)||{}).done||[]).filter(id=>!before.done.has(id));
       if(gain>0)msg+=` · +${fmt(gain)} XP`;
       if(G.lvl.L>before.L){msg=`Level ${G.lvl.L}! · +${fmt(gain)} XP`;const lv=$('pills').querySelector('.lv');lv&&lv.classList.add('up')}
-      else if(nd.length)msg=`${QUESTS.find(q=>q.id===nd[0]).short} ✓ · +${fmt(gain)} XP`;
+      else if(nd.length)msg=`${allQuests().find(q=>q.id===nd[0]).short} ✓ · +${fmt(gain)} XP`;
       if(nd.length){newly=new Set(nd);qtab='done';renderQuests()}}
     toast(msg,'Undo',()=>removeMeal(row.id));
   }catch(e){if(e.code!==401){toast("Couldn't save. Tap to retry",'Retry',()=>{draft={...d,saving:false};showCard()})}}
@@ -886,9 +964,10 @@ async function loadRegs(){if(!ME)return;try{regs=(await api('/regulars')).items|
 function drawRegs(){const nowH=+london().time.slice(0,2);
   const score=r=>r.count+(r.hour==null?0:Math.max(0,3-Math.min(Math.abs(r.hour-nowH),24-Math.abs(r.hour-nowH)))*.7);
   const list=[...regs].sort((a,b)=>score(b)-score(a)).slice(0,8);
-  $('regs').innerHTML=list.map((r,k)=>{const kc=r.kind==='product'?null:r.item.kcal;
+  const sk=typeof SMK==='function'&&SMK()?(()=>{const c=smkN(P.to),L=smkLimit(P.to);return`<button class="rchip smk" data-smk="1"><i></i><span>Roll-up</span><small>${c}${L!=null?'/'+L:''}</small></button>`})():'';
+  $('regs').innerHTML=sk+list.map((r,k)=>{const kc=r.kind==='product'?null:r.item.kcal;
     return`<button class="rchip ${r.kind==='product'?'p':''}" data-reg="${regs.indexOf(r)}" style="animation-delay:${k*40}ms"><i></i><span>${esc(r.name)}</span>${kc!=null?`<small>${fmt(kc)}</small>`:''}</button>`}).join('')}
-$('regs').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(!b)return;const r=regs[+b.dataset.reg];if(!r)return;
+$('regs').addEventListener('click',e=>{if(e.target.closest('[data-smk]')){addSmoke(1,null,'tap');return}const b=e.target.closest('[data-reg]');if(!b)return;const r=regs[+b.dataset.reg];if(!r)return;
   if(r.kind==='product'){openProduct(r.product);return}
   const n=london(),day=tab==='today'?view:n.day;
   draft={raw:r.name,source:'typed',items:[{...r.item}],day,time:day===n.day?n.time:(r.hour!=null?String(r.hour).padStart(2,'0')+':00':'12:00'),
@@ -966,7 +1045,7 @@ $('cancelrec').addEventListener('click',()=>{cancelled=true;if(rec)try{rec.abort
 
 /* ---------- settings ---------- */
 let prof=null;
-function openSet(){drawAccount();$('tk').value=prefs.kcal_target;$('tp').value=prefs.protein_target_g;$('tg').value=prefs.goal_kg_week==null?'':String(+prefs.goal_kg_week);$('setmsg').textContent='';
+function openSet(){drawAccount();if(P)drawSmkStat();$('tk').value=prefs.kcal_target;$('tp').value=prefs.protein_target_g;$('tg').value=prefs.goal_kg_week==null?'':String(+prefs.goal_kg_week);$('setmsg').textContent='';
   $('scrim').classList.add('show');$('setsheet').classList.add('show');drawSugg();
   api('/profile').then(d=>{prof=d;drawSugg()}).catch(()=>{})}
 // 1 kg of body fat ≈ 7,700 kcal; protein at ~2 g per kg of trend weight
@@ -1079,7 +1158,7 @@ $('onbin').addEventListener('click',async e=>{const b=e.target.closest('button')
 function keepOb(){const v=id=>$(id)?$(id).value.trim():undefined;if($('oname')){ob.name=v('oname');ob.by=v('oby');ob.h=v('oh');ob.w=v('ow')}}
 function openOnb(){ob.step=0;ob.name=ME&&ME.name||'';$('onb').classList.add('show');drawOnb()}
 $('gear').onclick=openSet;$('setdone').onclick=closeSet;
-$('scrim').onclick=()=>{if($('shsheet').classList.contains('show'))closeShare();else if($('hsheet').classList.contains('show'))closeHealth();else if($('setsheet').classList.contains('show'))closeSet();else if($('scansheet').classList.contains('show'))closeScan();else if($('prodsheet').classList.contains('show')){$('prodsheet').classList.remove('show');$('scrim').classList.remove('show');prod=null}else if(draft&&!draft.loading)closeCard()};
+$('scrim').onclick=()=>{if($('smksheet').classList.contains('show'))closeSmk();else if($('shsheet').classList.contains('show'))closeShare();else if($('hsheet').classList.contains('show'))closeHealth();else if($('setsheet').classList.contains('show'))closeSet();else if($('scansheet').classList.contains('show'))closeScan();else if($('prodsheet').classList.contains('show')){$('prodsheet').classList.remove('show');$('scrim').classList.remove('show');prod=null}else if(draft&&!draft.loading)closeCard()};
 $('csv').onclick=async()=>{$('setmsg').textContent='Preparing…';
   try{const csv=await api('/export');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=`forkcast-${london().day}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);$('setmsg').textContent='Exported.'}
   catch(e){$('setmsg').textContent="Export didn't work."}};
@@ -1118,7 +1197,7 @@ const QUESTS=[
   {id:'train',short:'Workout done',xp:40,art:'bell',col:'#c792ea',name:()=>`Train ${TRAIN_GOAL} mins`,val:r=>N(r&&r.workout_min),goal:()=>TRAIN_GOAL,txt:(v,g)=>`${fmt(v)} / ${g} min`},
   {id:'weigh',short:'Weighed in',xp:10,art:'scale',col:'#b9a89a',name:()=>'Step on the scale',val:r=>r&&r.weight_kg!=null?1:0,goal:()=>1,txt:(v,g,r)=>v?`${N(r.weight_kg).toFixed(1)} kg`:'Not yet'}];
 // done / todo / missed / over, how far along (0–1) and the line under the title
-function qStatus(q,d){const r=rowOf(d),T=tgt(),past=d<P.to;
+function qStatus(q,d){if(q.smoke)return smokeStatus(d);const r=rowOf(d),T=tgt(),past=d<P.to;
   if(q.id==='kcal'){const kc=N(r&&r.kcal_in),m=N(r&&r.meals),lo=T.kcal*.85,hi=T.kcal*1.05,txt=`${fmt(kc)} / ${fmt(T.kcal)} kcal`;
     if(kc>hi)return{st:past?'missed':'over',pct:1,txt:`${txt} · ${fmt(kc-T.kcal)} over`};
     if(past)return m>=2&&kc>=lo?{st:'done',pct:1,txt:`${txt} · on target`}:{st:'missed',pct:kc/T.kcal,txt:m?`${txt} · under`:'Nothing logged'};
@@ -1129,7 +1208,7 @@ const qDone=(q,d)=>qStatus(q,d).st==='done';
 function runEnd(pred,d){let n=0;while(d>=P.first&&pred(d)){n++;d=shift(d,-1)}return n}
 function qStreak(q,d){if(!qDone(q,d)){if(d!==P.to)return 0;d=shift(d,-1)}return runEnd(x=>qDone(q,x),d)}
 // difficulty = how often you've managed it over the last 4 weeks
-function qDiff(q){let n=0,h=0;for(let i=1;i<=28;i++){const d=shift(P.to,-i);if(d<(q.food?P.start:P.first))break;n++;if(qDone(q,d))h++}
+function qDiff(q){let n=0,h=0;for(let i=1;i<=28;i++){const d=shift(P.to,-i);if(d<(q.smoke?SMK().plan_start:q.food?P.start:P.first))break;n++;if(qDone(q,d))h++}
   if(n<5)return{lab:'New',lv:1};const r=h/n;return r>=.6?{lab:'Easy',lv:1}:r>=.25?{lab:'Medium',lv:2}:{lab:'Hard',lv:3}}
 // level L→L+1 costs 150 XP, +50 more for each level after
 function levelOf(xp){let L=1,need=150;while(xp>=need){xp-=need;L++;need=150+50*(L-1)}return{L,into:xp,need}}
@@ -1138,7 +1217,7 @@ const boostOf=s=>s>1?Math.min(1.5,1+.05*(s-1)):1;
 function computeGame(){if(!P)return null;let s=0,best=0,xp=0;const daily=new Map();
   for(let d=P.start;d<=P.to;d=shift(d,1)){s=logged(d)?s+1:0;best=Math.max(best,s);
     let base=5*Math.min(6,N((rowOf(d)||{}).meals));const done=[];
-    for(const q of QUESTS)if(qDone(q,d)){base+=q.xp;done.push(q.id)}
+    for(const q of allQuests())if(qDone(q,d)){base+=qXp(q,d);done.push(q.id)}
     const boost=boostOf(s),x=Math.round(base*boost);xp+=x;daily.set(d,{xp:x,boost,done})}
   const streak=logged(P.to)?s:runEnd(logged,shift(P.to,-1));
   return{xp,lvl:levelOf(xp),daily,streak,best}}
@@ -1151,6 +1230,8 @@ const RATS=[
   {id:'pro',lab:'Protein',col:'#93c2ae',ic:'drum',how:T=>`Protein against your ${fmt(T.pro)} g target, on days you logged two or more meals.`},
   {id:'move',lab:'Movement',col:'#8fa8d8',ic:'shoe',how:()=>'Daily steps against 10,000, from Apple Health.'},
   {id:'train',lab:'Training',col:'#c792ea',ic:'bell',how:()=>'Workout minutes against the NHS guideline of 150 a week.'}];
+const LUNGS={id:'lungs',lab:'Lungs',col:'#8fa8d8',ic:'lung',how:()=>{const s=SMK();return`How far below your usual ${s&&s.baseline!=null?Math.round(N(s.baseline))+' ':''}roll-ups a day you are. Smoke-free scores 100.`}};
+const ratsList=()=>SMK()?[...RATS,LUNGS]:RATS;
 function windows(){const to=P.to,y=shift(to,-1),w={now:[shift(to,-7),y],ago:[shift(to,-14),shift(to,-8)],w1:null};
   if(P.start<to){const e=shift(P.start,6);w.w1=[P.start,e<y?e:y]}return w}
 function rate(a,b){const T=tgt(),D=[];for(let d=a;d<=b;d=shift(d,1))D.push({d,r:rowOf(d)||{}});
@@ -1160,12 +1241,13 @@ function rate(a,b){const T=tgt(),D=[];for(let d=a;d<=b;d=shift(d,1))D.push({d,r:
     fuel:av(ld.map(x=>Math.max(0,100-150*Math.abs(N(x.r.kcal_in)-T.kcal)/T.kcal))),
     pro:av(ld.map(x=>Math.min(1,N(x.r.protein_g)/T.pro)*100)),
     move:av(sd.map(x=>Math.min(1,N(x.r.steps)/STEP_GOAL)*100)),
-    train:ad.length?Math.min(100,Math.round(D.reduce((s,x)=>s+N(x.r.workout_min),0)*7/D.length/150*100)):null}}
+    train:ad.length?Math.min(100,Math.round(D.reduce((s,x)=>s+N(x.r.workout_min),0)*7/D.length/150*100)):null,
+    lungs:(()=>{const s=SMK();if(!s||s.baseline==null)return null;const sd=D.filter(x=>x.d>=s.plan_start);if(!sd.length)return null;const a=avg(sd.map(x=>smkN(x.d))),b=N(s.baseline);return b>0?Math.max(0,Math.round(100*(1-a/b))):(a?0:100)})()}}
 
 async function loadProgress(){if(!ME)return;
-  try{const d=await api(PROG);P={...d,by:new Map((d.rows||[]).map(r=>[dkey(r),r]))};P.first=d.rows&&d.rows.length?dkey(d.rows[0]):d.to;
+  try{const d=await api(PROG);P={...d,by:new Map((d.rows||[]).map(r=>[dkey(r),r]))};P.first=d.rows&&d.rows.length?dkey(d.rows[0]):d.to;P.smokes=d.smokes||[];smkIndex();
     if(d.prefs)prefs={...prefs,...d.prefs};renderGame()}catch(e){}}
-function renderGame(){G=computeGame();renderStrip();renderQuests();renderRating()}
+function renderGame(){G=computeGame();renderStrip();renderQuests();renderRating();renderSmokeCard();if(S&&!$('vHome').hidden)renderSmokeHome();drawRegs()}
 
 /* Today: streak pills, DAY n / 66, and the habit track */
 function renderStrip(){const el=$('gstrip');if(!G){el.hidden=true;return}el.hidden=false;
@@ -1186,12 +1268,12 @@ $('pills').addEventListener('click',e=>{const b=e.target.closest('[data-pill]');
 function questCard(q,s,d){const st=qStreak(q,d),df=qDiff(q),fresh=newly.has(q.id);
   return`<li class="quest ${s.st}${fresh?' fresh':''}" style="--qc:${q.col}"><span class="qart" aria-hidden="true">${svgI(q.art,128,1.3)}</span>
   ${st?`<span class="qstreak num">${IC.flame}${st}d</span>`:`<span class="qnew">${s.st==='done'?'First one':'No streak yet'}</span>`}
-  <div class="qt2 dsp">${esc(q.name(tgt()))}</div>
+  <div class="qt2 dsp">${esc(q.name(tgt(),d))}</div>
   <div class="qmeta num"><span>${IC.rep}Daily</span><span class="l${df.lv}"><span class="bars"><i></i><i></i><i></i></span>${df.lab}</span><span>${esc(s.txt)}</span></div>
   <div class="qbar"><i style="width:${Math.round(Math.min(1,s.pct)*100)}%"></i></div>
-  <span class="qxp num">+${q.xp} XP</span><span class="qbox" role="img" aria-label="${s.st==='done'?'Done':'Not done yet'}">${s.st==='done'?IC.check:''}</span></li>`}
+  <span class="qxp num">+${qXp(q,d)} XP</span><span class="qbox" role="img" aria-label="${s.st==='done'?'Done':'Not done yet'}">${s.st==='done'?IC.check:''}</span></li>`}
 function renderQuests(user){const el=$('quests');if(!G){el.hidden=true;return}el.hidden=false;
-  const d=view,isToday=d===P.to,L=QUESTS.map(q=>({q,s:qStatus(q,d)}));
+  const d=view,isToday=d===P.to,L=allQuests().map(q=>({q,s:qStatus(q,d)})).filter(x=>x.s.st!=='na');
   const gr={todo:L.filter(x=>x.s.st==='todo'),done:L.filter(x=>x.s.st==='done'),missed:L.filter(x=>x.s.st==='missed'||x.s.st==='over')};
   const tabs=isToday?['todo','done'].concat(gr.missed.length?['missed']:[]):['done','missed'];
   if(!tabs.includes(qtab))qtab=tabs[0];
@@ -1212,7 +1294,7 @@ function renderRating(){const el=$('rate');if(!G){el.hidden=true;return}el.hidde
   <div class="lvcard"><div class="lvbox"><b class="dsp num">${L.L}</b><span class="lbl">Level</span></div><div class="xpbox"><b class="dsp num">${fmt(G.xp)}</b><span class="lbl">XP earned</span></div>
     <div class="segs" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div><div class="tonext num">${fmt(L.need-L.into)} XP to level ${L.L+1}</div></div>
   <div class="rcap num">${esc(fmtDay(cur[0]))} – ${esc(fmtDay(cur[1]))}${rtab==='now'?' · arrows compare with the week before':''}</div>
-  <ul class="rstats">${RATS.map(s=>{const v=R[s.id],p=Rp?Rp[s.id]:null,dl=v!=null&&p!=null?v-p:null;
+  <ul class="rstats">${ratsList().map(s=>{const v=R[s.id],p=Rp?Rp[s.id]:null,dl=v!=null&&p!=null?v-p:null;
     const dh=dl==null?'':Math.abs(dl)<1?'<span class="rd eq">–</span>':`<span class="rd ${dl>0?'up':'dn'} num">${dl>0?'▲':'▼'} ${Math.abs(dl)}</span>`;
     return`<li><button class="rs" data-rs="${s.id}" aria-expanded="${openRs===s.id}"><span class="ri" style="color:${s.col}">${svgI(s.ic)}</span><span class="lbl">${s.lab}</span>${dh}<b class="dsp num${v==null?' nil':''}">${v==null?'—':v}</b></button>${openRs===s.id?`<div class="rhow">${esc(s.how(T))}${v==null?' No data for these days yet.':''}</div>`:''}</li>`}).join('')}</ul>
   <button class="sharebar" id="shareP" type="button"><span style="color:var(--acc)">${IC.share}</span><span><b>Share your progress</b><small>Make an image of your level and rating</small></span><em>Share</em></button>`}
@@ -1239,9 +1321,9 @@ async function drawShare(){const W=1080,H=1350,c=document.createElement('canvas'
   x.textAlign='right';x.fillStyle=ink;x.font=`800 96px ${D}`;x.fillText(fmt(G.xp),W-80,500);sp('6px');x.font='700 26px Figtree, sans-serif';x.fillStyle=mute;x.fillText('XP EARNED',W-80,552);sp('0px');
   const on=Math.floor(G.lvl.into/G.lvl.need*20),gap=8,sw=(W-160-19*gap)/20;for(let i=0;i<20;i++)rr(x,80+i*(sw+gap),640,sw,22,5,i<on?'#ff6a3d':'#28211d');
   x.textAlign='center';x.fillStyle=mute;x.font='600 28px Figtree, sans-serif';x.fillText(`${fmt(G.lvl.need-G.lvl.into)} XP to level ${G.lvl.L+1}`,W/2,708);
-  const R=rate(...windows().now);let y=820;
-  for(const s of RATS){x.fillStyle='#352c27';x.fillRect(80,y-74,W-160,2);x.textAlign='left';sp('5px');x.fillStyle=s.col;x.font='700 28px Figtree, sans-serif';x.fillText(s.lab.toUpperCase(),80,y);sp('0px');
-    x.textAlign='right';x.fillStyle=R[s.id]==null?'#4a3d35':ink;x.font=`800 80px ${D}`;x.fillText(R[s.id]==null?'—':String(R[s.id]),W-80,y+14);y+=96}
+  const R=rate(...windows().now),RL=ratsList(),stp=RL.length>5?86:96;let y=RL.length>5?800:820;
+  for(const s of RL){x.fillStyle='#352c27';x.fillRect(80,y-74,W-160,2);x.textAlign='left';sp('5px');x.fillStyle=s.col;x.font='700 28px Figtree, sans-serif';x.fillText(s.lab.toUpperCase(),80,y);sp('0px');
+    x.textAlign='right';x.fillStyle=R[s.id]==null?'#4a3d35':ink;x.font=`800 80px ${D}`;x.fillText(R[s.id]==null?'—':String(R[s.id]),W-80,y+14);y+=stp}
   x.textAlign='left';x.fillStyle=mute;x.font='600 28px Figtree, sans-serif';x.fillText(`${G.streak}-day logging streak · best ${G.best} · rating over the last 7 days`,80,H-72);
   return new Promise(ok=>c.toBlob(b=>ok(b),'image/png'))}
 async function openShare(){$('shimg').removeAttribute('src');$('shgo').disabled=true;$('scrim').classList.add('show');$('shsheet').classList.add('show');
@@ -1254,6 +1336,144 @@ $('shsheet').addEventListener('click',async e=>{const b=e.target.closest('[data-
   if(!shareFile)return;
   if(navigator.canShare&&navigator.canShare({files:[shareFile]})){try{await navigator.share({files:[shareFile],title:'My Forkcast progress'});closeShare()}catch(x){}return}
   const a=document.createElement('a');a.href=$('shimg').src;a.download=shareFile.name;document.body.appendChild(a);a.click();a.remove()});
+
+/* ---------- roll-ups: log, limit-as-quest, nicotine, money, NHS quit milestones ---------- */
+const SMK=()=>P&&P.smoke&&P.smoke.enabled?P.smoke:null;
+const smkN=d=>{const x=P&&P.smk&&P.smk.get(d);return x?x.n:0};
+const costPer=()=>{const s=SMK();return s?N(s.pouch_price)/Math.max(1,N(s.pouch_g)/Math.max(.05,N(s.rollup_g))):0};
+function smkIndex(){P.smk=new Map();for(const x of P.smokes||[]){let e=P.smk.get(x.day);if(!e){e={n:0,list:[]};P.smk.set(x.day,e)}e.n+=N(x.n);e.list.push(x)}
+  P.lastSmoke=(P.smokes||[]).reduce((a,x)=>!a||x.ts>a.ts?x:a,null)}
+// the day's limit: steps down by one every few days (cut), drops to zero on your quit date (quit), or stays at your usual (track)
+function smkLimit(d){const s=SMK();if(!s||d<s.plan_start)return null;const base=s.baseline==null?null:Math.round(N(s.baseline));
+  if(s.mode==='quit')return s.quit_date&&d>=s.quit_date?0:base;
+  if(s.mode==='cut'){if(base==null)return null;const k=Math.floor((Date.parse(d)-Date.parse(s.plan_start))/864e5/Math.max(1,N(s.step_days)||7));return Math.max(0,base-1-k)}
+  return base}
+const SMOKEQ={id:'smoke',short:'Roll-up limit',art:'cig',col:'#8fa8d8',smoke:true,
+  xp:d=>smkLimit(d)===0?100:50,name:(T,d)=>{const L=smkLimit(d);return L===0?'Smoke-free day':`Max ${L} roll-up${L===1?'':'s'}`}};
+function smokeStatus(d){const L=smkLimit(d);if(L==null)return{st:'na',pct:0,txt:''};const c=smkN(d),past=d<P.to,left=L?Math.max(0,(L-c)/L):(c?0:1);
+  if(c>L)return{st:past?'missed':'over',pct:0,txt:`${c} / ${L} · ${c-L} over`};
+  if(past)return c>0||N((rowOf(d)||{}).meals)>0?{st:'done',pct:left,txt:L===0?'Smoke-free':`${c} / ${L}`}:{st:'missed',pct:0,txt:'Nothing logged that day'};
+  return{st:'todo',pct:left,txt:L===0?(c?'':'None so far · locks in tonight'):`${c} / ${L} · ${L-c} left, locks in tonight`}}
+const allQuests=()=>SMK()?[...QUESTS,SMOKEQ]:QUESTS;
+const qXp=(q,d)=>typeof q.xp==='function'?q.xp(d):q.xp;
+const hhm=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m}m`};
+// NHS: what happens when you quit (nhs.uk quit smoking timeline; 28 days from Stoptober)
+const MILES=[[20,'20 minutes','Your pulse starts returning to normal'],[480,'8 hours','Oxygen recovering, carbon monoxide halved'],[2880,'48 hours','Carbon monoxide flushed out, taste and smell improving'],
+  [4320,'72 hours','Breathing easier, energy increasing'],[20160,'2 weeks','Circulation improving (2 to 12 weeks)'],[40320,'28 days','Five times more likely to quit for good'],
+  [129600,'3 months','Coughs and wheezing easing, lung function up by as much as 10%'],[525600,'1 year','Heart attack risk half that of a smoker']];
+const sinceLast=()=>P&&P.lastSmoke?Date.now()-Date.parse(P.lastSmoke.ts):null;
+const CIG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="14" width="17" height="4" rx="1"/><path d="M14 14v4M21.5 14v4M20 11c0-1.6 1.5-1.9 1.5-3.5M17.5 11c0-1.6-1.3-2-1.3-3.5"/></svg>';
+PATH.cig='<rect x="2" y="14" width="17" height="4" rx="1"/><path d="M14 14v4M21.5 14v4M20 11c0-1.6 1.5-1.9 1.5-3.5M17.5 11c0-1.6-1.3-2-1.3-3.5"/>';
+PATH.lung='<path d="M12 4v8M12 12c-1.5 1-3 1.5-4 1M12 12c1.5 1 3 1.5 4 1"/><path d="M8.5 7.5C6 8 3.5 12 3.5 16.5c0 2 1.2 3 2.8 3 2.4 0 3.7-1.8 3.7-4.5V9"/><path d="M15.5 7.5C18 8 20.5 12 20.5 16.5c0 2-1.2 3-2.8 3-2.4 0-3.7-1.8-3.7-4.5V9"/>';
+
+/* Today card */
+let skArm=null;
+function renderSmokeCard(){const el=$('smkcard'),s=SMK();if(!P||!s){el.hidden=true;return}el.hidden=false;
+  const d=view,isToday=d===P.to,c=smkN(d),L=smkLimit(d),x=P.smk.get(d),list=x?[...x.list].sort((a,b)=>a.ts<b.ts?-1:1):[];
+  const st=L==null?0:qStreak(SMOKEQ,d),ms=sinceLast(),nP=L==null?Math.max(c,0):Math.max(L,c);
+  const plan=s.mode==='cut'?`Cutting down · ${s.baseline!=null?`from ${Math.round(N(s.baseline))}`:''}`:s.mode==='quit'?(s.quit_date?(d>=s.quit_date?'Quit':`Quitting ${fmtDay(s.quit_date)}`):'Quitting'):'Tracking';
+  let mile='';
+  if(isToday&&ms!=null){const mins=ms/6e4,nx=MILES.find(m=>m[0]>mins),done=MILES.filter(m=>m[0]<=mins).length;
+    mile=nx?`<div class="sk-mile num">Smoke-free for <b>${hhm(ms)}</b> · next: <b>${nx[1]}</b>, ${esc(nx[2].toLowerCase())}${done?` · ${done} of ${MILES.length} reached`:''}<div class="mb"><i style="width:${Math.min(100,mins/nx[0]*100).toFixed(1)}%"></i></div></div>`
+      :`<div class="sk-mile">Smoke-free for <b>${hhm(ms)}</b>. Every NHS milestone reached.</div>`}
+  el.innerHTML=`<div class="sk-top"><span class="lbl">Roll-ups</span>${st?`<span class="qstreak num" style="margin:0">${IC.flame}${st}d on target</span>`:''}<span class="sk-plan">${esc(plan)}</span></div>
+  <div class="sk-main"><div><span class="dsp sk-n num">${c}</span>${L!=null?`<span class="dsp sk-of num">/ ${L}</span>`:''}
+    <div class="sk-sub num${L!=null&&c>L?' over':''}">${L==null?(isToday?'today':'this day'):L===0?(c?`${c} on a smoke-free day. Tomorrow's a fresh start.`:'Smoke-free goal today'):c>L?`${c-L} over the limit. Tomorrow's a fresh start.`:`${L-c} left ${isToday?'today':'that day'}`}</div></div>
+    <button class="sk-add" id="skAdd" type="button" aria-label="Log a roll-up">+1<small>ROLL-UP</small></button></div>
+  ${nP?`<div class="sk-pips" aria-hidden="true">${Array.from({length:Math.min(nP,30)},(_,i)=>`<i class="${i<c?(L!=null&&i>=L?'ov':'on'):''}"></i>`).join('')}</div>`:''}
+  <div class="sk-facts num"><span>Nicotine <b>~${(c*N(s.nicotine_mg)).toFixed(c*N(s.nicotine_mg)<10?1:0)} mg</b></span><span>Cost <b>£${(c*costPer()).toFixed(2)}</b></span>${isToday&&ms!=null&&!mile?`<span>last <b>${hhm(ms)}</b> ago</span>`:''}</div>
+  ${mile}
+  ${list.length?`<div class="sk-times num">${list.map(x=>`<button type="button" data-skdel="${esc(x.id)}" class="${skArm===x.id?'arm':''}">${skArm===x.id?'Tap to remove':esc(hhmm(x.ts))+(x.n>1?` ×${x.n}`:'')}</button>`).join('')}</div>`:''}
+  ${isToday?'':`<label class="sk-at">Add one at <input type="time" id="skTime" value="12:00"></label>`}`}
+$('smkcard').addEventListener('click',e=>{if(e.target.closest('#skAdd')){let ts=null;
+    if(view!==P.to){const t=($('skTime')&&$('skTime').value)||'12:00',[y,m,d]=view.split('-').map(Number),[h,mi]=t.split(':').map(Number);
+      // London wall-clock → UTC (same trick the server uses)
+      const g=Date.UTC(y,m-1,d,h,mi),l=london(new Date(g)),[ly,lm,ld]=l.day.split('-').map(Number),[lh,lmi]=l.time.split(':').map(Number);ts=new Date(g-(Date.UTC(ly,lm-1,ld,lh,lmi)-g)).toISOString()}
+    addSmoke(1,ts,'tap');return}
+  const b=e.target.closest('[data-skdel]');if(b){const id=b.dataset.skdel;if(skArm!==id){skArm=id;renderSmokeCard();setTimeout(()=>{if(skArm===id){skArm=null;renderSmokeCard()}},3000);return}skArm=null;delSmoke(id)}});
+
+async function addSmoke(n=1,ts=null,source='tap'){if(!SMK())return;if(navigator.vibrate)navigator.vibrate(12);
+  const before=G?G.xp:0,tmp={id:'tmp'+Date.now(),ts:ts||new Date().toISOString(),day:ts?london(new Date(ts)).day:london().day,n};
+  P.smokes.push(tmp);smkIndex();renderGame();
+  try{const r=await api(PROG+'/smokes',{method:'POST',body:JSON.stringify({n,ts,source})});await loadProgress();
+    const c=smkN(r.day),L=smkLimit(r.day),when=r.day===P.to?'today':fmtDay(r.day);
+    toast(L==null?`${n>1?n+' roll-ups':'Roll-up'} logged · ${c} ${when}`:c>L?`Logged · ${c} of ${L} ${when}, over the limit`:`Logged · ${c} of ${L} ${when}`,'Undo',()=>delSmoke(r.id))}
+  catch(e){P.smokes=P.smokes.filter(x=>x!==tmp);smkIndex();renderGame();if(e.code!==401)toast("Couldn't log that. Try again?")}}
+async function delSmoke(id){try{await api(PROG+'/smokes/'+encodeURIComponent(id),{method:'DELETE'});await loadProgress();toast('Roll-up removed')}catch(e){toast("Couldn't remove it")}}
+
+// "had a rollie", "two roll-ups and a flat white" → logs the roll-ups, sends any food on to the parser
+const NUMW={a:1,an:1,another:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,'a couple of':2,couple:2};
+function smokeFrom(t){const re=/\b(?:(a couple of|couple|another|an|a|one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\s+)?(?:more\s+)?(?:roll[- ]?ups?|rollies|rollie|rolly|cigs?|cigarettes?|fags?|smokes?)\b/gi;
+  let n=0;const rest=t.replace(re,(m,q)=>{q=(q||'a').toLowerCase();n+=NUMW[q]||parseInt(q,10)||1;return ' '});if(!n)return null;
+  const food=rest.replace(/\b(and|then|also|had|have|i|i've|ive|just|with|plus|another|smoked|after|that|a|an)\b|[,.!&+]/gi,' ').trim();
+  return{n:Math.min(20,n),rest:food?rest.replace(/\s+/g,' ').replace(/^\s*(and|,)\s*|\s*(and|,)\s*$/gi,'').trim():''}}
+
+/* Home analytics */
+function renderSmokeHome(){const el=$('smkHome'),s=SMK();if(!s||!P||!S){el.hidden=true;$('insS').innerHTML='';return}el.hidden=false;
+  const first=P.smokes.length?P.smokes.reduce((a,x)=>x.day<a?x.day:a,P.smokes[0].day):s.plan_start,t0=first<s.plan_start?first:s.plan_start;
+  const from=S.from>t0?S.from:t0,days=[];for(let d=from;d<=S.to;d=shift(d,1))days.push(d);
+  const full=days.filter(d=>d<S.to),tot=days.reduce((a,d)=>a+smkN(d),0),av=full.length?full.reduce((a,d)=>a+smkN(d),0)/full.length:null,base=s.baseline==null?null:N(s.baseline);
+  const vs=av!=null&&base?Math.round((av-base)/base*100):null,saved=base!=null?(base*days.length-tot)*costPer():null;
+  $('skLg').textContent=`Since ${fmtDay(from)}${from>S.from?' (when you started tracking)':''}. Tap the chart for a day.`;
+  $('skK').innerHTML=`<div><span>Average a day</span><b>${av==null?'—':av.toFixed(1)}</b><small class="${vs==null?'':vs<=0?'good':'bad'}">${vs==null?(base==null?'set your usual in Settings':'needs a full day'):`${vs<=0?'▼':'▲'} ${Math.abs(vs)}% vs your usual ${Math.round(base)}`}</small></div>
+    <div><span>Nicotine a day</span><b>${av==null?'—':'~'+(av*N(s.nicotine_mg)).toFixed(1)}<small> mg</small></b><small>${fmt(tot*N(s.nicotine_mg))} mg in total</small></div>
+    <div><span>Spent</span><b>£${(tot*costPer()).toFixed(2)}</b><small>${fmt(tot)} roll-up${tot===1?'':'s'} · ${((tot*N(s.rollup_g))/Math.max(1,N(s.pouch_g))).toFixed(1)} pouches</small></div>
+    <div><span>Saved vs your usual</span><b class="${saved==null?'':saved>=0?'good':'bad'}">${saved==null?'—':(saved<0?'−':'')+'£'+Math.abs(saved).toFixed(2)}</b><small>${saved==null?'set your usual in Settings':`over ${days.length} day${days.length===1?'':'s'}`}</small></div>`;
+  // when: by hour
+  const hrs=Array(24).fill(0);for(const x of P.smokes)if(x.day>=from&&x.day<=S.to)hrs[+new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'numeric',hour12:false}).format(new Date(x.ts))%24]+=N(x.n);
+  const mx=Math.max(...hrs),pk=hrs.map((v,i)=>[v,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);
+  $('skHrs').innerHTML=hrs.map((v,i)=>`<i class="${pk[0]===i&&v?'pk':''}" style="height:${mx?Math.max(2,v/mx*70):2}px" title="${String(i).padStart(2,'0')}:00 · ${v}"></i>`).join('');
+  $('skHrsLg').textContent=tot>=5?`Most often around ${pk.map(h=>String(h).padStart(2,'0')+':00').join(' and ')}. Those are the times to plan for.`:'Log a few more to see your pattern.';
+  const ms=sinceLast(),mins=ms==null?null:ms/6e4;
+  $('skMiles').innerHTML=ms==null?'<div class="nod">No roll-ups logged yet.</div>':`<div class="sk-mile num" style="margin:0 0 6px">Smoke-free for <b>${hhm(ms)}</b> (last one ${esc(rel(P.lastSmoke.ts))})</div><ul class="mlist">${MILES.map((m,i)=>{const ok=mins>=m[0],nx=!ok&&(i===0||mins>=MILES[i-1][0]);
+    return`<li class="${ok?'ok':nx?'nx':''}"><i>${ok?IC.check.replace(/width="17" height="17"/,'width="11" height="11"'):''}</i><span><b>${m[1]}</b>${esc(m[2])}${nx?` · ${hhm(m[0]*6e4-ms)} to go`:''}</span></li>`}).join('')}</ul>`;
+  // hero line
+  const today=smkN(P.to),Lt=smkLimit(P.to);
+  $('insS').innerHTML=`<li class="s">${av!=null&&base?`Roll-ups <b>${av.toFixed(1)} a day</b>, ${vs<=0?`<b>${Math.abs(vs)}% down</b> on`:`<b>${vs}% up</b> on`} your usual ${Math.round(base)}`:`Roll-ups: <b>${today}</b> today${Lt!=null?` of ${Lt}`:''}`}${ms!=null&&ms>864e5?` · smoke-free for <b>${hhm(ms)}</b>`:''}</li>`;
+  drawSmk($('cSmk'))}
+function drawSmk(el){const s=SMK();if(!s||!S||!P||$('vHome').hidden)return;el._w=Math.round(el.getBoundingClientRect().width);const W=el.clientWidth,H=el.clientHeight;if(!W)return;scrubbable(el);
+  const first=P.smokes.length?P.smokes.reduce((a,x)=>x.day<a?x.day:a,P.smokes[0].day):s.plan_start,t0=first<s.plan_start?first:s.plan_start,from=S.from>t0?S.from:t0;
+  const m=mode(),bs=buckets(dayList(from,S.to),m),n=bs.length,V=bs.map(b=>{const ds=b.items.filter(x=>m==='day'||x.day<S.to);return ds.length?ds.reduce((a,x)=>a+smkN(x.day),0)/ds.length:null});
+  const Ls=bs.map(b=>{const l=b.items.map(x=>smkLimit(x.day)).filter(v=>v!=null);return l.length?avg(l):null}),base=s.baseline==null?null:N(s.baseline);
+  const top=Math.max(1,base||0,...V.filter(v=>v!=null),...Ls.filter(v=>v!=null))*1.15,pt=6,pb=20,ph=H-pt-pb,Y=v=>pt+ph-v/top*ph,bw=W/n,b=Math.max(2,Math.min(18,bw*.62));
+  let g='';
+  if(base!=null)g+=`<line x1="0" x2="${W}" y1="${Y(base)}" y2="${Y(base)}" stroke="var(--mute)" stroke-dasharray="3 4" opacity=".7"/>`+svgText(2,Y(base)-4,'usual '+Math.round(base));
+  V.forEach((v,i)=>{if(v==null)return;const L=Ls[i],over=L!=null&&v>L+.001;g+=`<rect${animNext?` class="grow" style="animation-delay:${Math.min(i*12,500)}ms"`:''} x="${(i*bw+(bw-b)/2).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${b.toFixed(1)}" height="${Math.max(v?2:0,pt+ph-Y(v)).toFixed(1)}" rx="${Math.min(3,b/2)}" fill="${over?'#ff8a6b':'#8fa8d8'}" opacity="${m==='day'&&bs[i].key===S.to?.5:.95}"/>`});
+  const lp=[];Ls.forEach((L,i)=>{if(L!=null)lp.push(`${(i*bw).toFixed(1)},${Y(L).toFixed(1)} ${((i+1)*bw).toFixed(1)},${Y(L).toFixed(1)}`)});
+  if(lp.length)g+=`<polyline points="${lp.join(' ')}" fill="none" stroke="var(--pro)" stroke-width="2" stroke-linejoin="round"/>`;
+  g+=svgText(2,H-3,mode()==='day'?fmtDay(from):fmtMon(from))+svgText(W-2,H-3,'Today','end');
+  setSvg(el,`<svg role="img" aria-label="Roll-ups a day">${g}</svg>`);
+  el._pts=bs.map((bk,i)=>({x:(i+.5)*bw,h:`${bLabel(bk,m)}<br>${V[i]==null?'No data':`${m==='day'?V[i]:V[i].toFixed(1)+' a day'} roll-up${V[i]===1?'':'s'}`}${Ls[i]!=null?` <span>· limit ${m==='day'?Ls[i]:Ls[i].toFixed(1)}</span>`:''}`}))}
+
+/* setup sheet */
+let skForm=null;
+function openSmk(){const s=P&&P.smoke||{};skForm={mode:s.mode||'cut',step:N(s.step_days)||7};
+  $('skBase').value=s.baseline??'';$('skQD').value=s.quit_date||shift(london().day,14);$('skPrice').value=s.pouch_price??27.95;$('skPg').value=s.pouch_g??30;$('skRg').value=s.rollup_g??0.5;$('skMg').value=s.nicotine_mg??1;
+  $('skOff').textContent=s.enabled?'Turn off':'Close';$('skMsg').textContent='';$('setsheet').classList.remove('show');$('scrim').classList.add('show');$('smksheet').classList.add('show');drawSmkForm()}
+function closeSmk(){$('smksheet').classList.remove('show');$('scrim').classList.remove('show')}
+function drawSmkForm(){for(const b of $('skMode').children)b.classList.toggle('sel',b.dataset.m===skForm.mode);for(const b of $('skStep').children)b.classList.toggle('sel',+b.dataset.st===skForm.step);
+  $('skCut').hidden=skForm.mode!=='cut';$('skQuit').hidden=skForm.mode!=='quit';
+  const base=Math.round(N($('skBase').value)),each=N($('skPrice').value)/Math.max(1,N($('skPg').value)/Math.max(.05,N($('skRg').value)));
+  $('skEach').textContent=each?`That's about ${Math.round(N($('skPg').value)/Math.max(.05,N($('skRg').value)))} roll-ups a pouch, ${(each*100).toFixed(0)}p each.`:'';
+  let pv='';if($('skBase').value===''||!(base>=0))pv='Enter your usual number a day to set your limits.';
+  else if(skForm.mode==='cut'){const daysTo=Math.max(0,base-1)*skForm.step,end=shift(london().day,daysTo);pv=base<=1?'Your limit starts at 0: smoke-free from today.':`Your limit starts at <b>${base-1}</b> today and drops by one every ${skForm.step===7?'week':skForm.step===14?'2 weeks':skForm.step+' days'}, reaching <b>smoke-free on ${fmtDay(end)}</b>${daysTo>60?` ${end.slice(0,4)}`:''}.`}
+  else if(skForm.mode==='quit'){const q=$('skQD').value;pv=q?`Stay at or under <b>${base}</b> a day until <b>${fmtDay(q)}</b>, then every day is a smoke-free quest worth 100 XP.`:'Pick a quit date.'}
+  else pv=`Stay at or under your usual <b>${base}</b> a day.`;
+  $('skPrev').innerHTML=pv}
+$('smksheet').addEventListener('click',e=>{const m=e.target.closest('[data-m]'),st=e.target.closest('[data-st]');if(m){skForm.mode=m.dataset.m;drawSmkForm()}if(st){skForm.step=+st.dataset.st;drawSmkForm()}});
+$('smksheet').addEventListener('input',drawSmkForm);
+$('smkopen').onclick=openSmk;
+$('skSave').onclick=async()=>{const base=$('skBase').value;if(base===''||!(N(base)>=0)){$('skMsg').textContent='Add how many you have a day now.';return}
+  const s=P&&P.smoke,body={enabled:true,mode:skForm.mode,baseline:N(base),step_days:skForm.step,quit_date:skForm.mode==='quit'?$('skQD').value||null:null,
+    pouch_price:N($('skPrice').value),pouch_g:N($('skPg').value),rollup_g:N($('skRg').value),nicotine_mg:N($('skMg').value)};
+  // a new plan (or a changed starting point) restarts the step-down from today
+  if(!s||!s.enabled||s.mode!==body.mode||N(s.baseline)!==body.baseline)body.plan_start=london().day;
+  $('skSave').disabled=true;try{P.smoke=await api(PROG+'/smoke-settings',{method:'PUT',body:JSON.stringify(body)});closeSmk();await loadProgress();drawRegs();toast(s&&s.enabled?'Roll-up plan saved':'Roll-up tracking on')}catch(x){$('skMsg').textContent="Couldn't save. Try again?"}$('skSave').disabled=false};
+$('skOff').onclick=async()=>{const s=P&&P.smoke;if(!s||!s.enabled){closeSmk();return}if(!confirmArm($('skOff'),'Tap again to turn off'))return;
+  try{await api(PROG+'/smoke-settings',{method:'PUT',body:JSON.stringify({enabled:false})});closeSmk();await loadProgress();drawRegs();toast('Roll-up tracking off. Your history is kept.')}catch(x){toast("Couldn't change that")}};
+function drawSmkStat(){const s=SMK();$('smkstat').innerHTML=s?`On · ${s.mode==='cut'?`cutting down from ${Math.round(N(s.baseline))} a day, limit today <b style="color:var(--ink)">${smkLimit(P.to)}</b>`:s.mode==='quit'?`quitting ${s.quit_date?fmtDay(s.quit_date):''}`:'tracking'}`:'Off. Track roll-ups to cut down or quit, with a daily limit, nicotine and money.';
+  $('smkopen').textContent=s?'Roll-up plan and settings':'Track roll-ups'}
+setInterval(()=>{if(SMK()&&!$('vToday').hidden&&view===P.to)renderSmokeCard()},60000);
 
 /* ---------- boot ---------- */
 let started=false;
