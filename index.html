@@ -917,7 +917,7 @@ function drawCard(){
   if(draft.error){c.innerHTML=`<div class="load"><b>${esc(draft.error)}</b>${draft.raw?`<div class="raw">“${esc(draft.raw)}”</div>`:''}</div><div class="acts"><button class="btn" data-a="cancel">Cancel</button><button class="btn pri" data-a="retry">Try again</button></div>`;return}
   const wire=()=>{const ct=$('ctime');if(ct){ct.addEventListener('change',()=>{if(/^\d{2}:\d{2}$/.test(ct.value)){draft.time=ct.value;draft.edited=true}});ct.addEventListener('focus',stopTimer)}startTimer()};
   if(draft.smoke&&!draft.items.length){const n=draft.smoke.n;
-    c.innerHTML=`<div class="chead"><span class="chip sel">${CIG} Roll-up</span><label class="chip num">at <input type="time" id="ctime" value="${esc(draft.time)}" aria-label="Time"></label></div>
+    c.innerHTML=`<div class="chead"><span class="chip sel" style="text-transform:none">${CIG} Roll-up</span><label class="chip num">at <input type="time" id="ctime" value="${esc(draft.time)}" aria-label="Time"></label></div>
     <div class="tot num skstep"><button type="button" class="stp" data-sn="-1" aria-label="One fewer"${n<=1?' disabled':''}>−</button><span>${n} roll-up${n>1?'s':''}</span><button type="button" class="stp" data-sn="1" aria-label="One more">+</button></div>
     <div class="mac num">${smokeFacts(n,draft.day)}</div><div class="raw">“${esc(draft.raw)}”</div>
     <div class="bar"><i></i></div><div class="acts"><button class="btn" data-a="cancel">Undo</button><button class="btn pri" data-a="save">Save</button></div>`;wire();return}
