@@ -383,6 +383,14 @@ body.home .daynav{visibility:hidden}
 .shs img{display:block;width:100%;max-height:58vh;object-fit:contain;border-radius:14px;background:var(--bg);margin:12px 0 14px}
 
 /* ---------- roll-ups ---------- */
+.skstep{display:flex;align-items:center;gap:14px}
+.stp{width:40px;height:40px;border-radius:12px;background:var(--card2);font-size:22px;font-weight:700;display:grid;place-items:center;line-height:1}
+.stp:disabled{opacity:.35}
+.skrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.skrow .ci{color:#8fa8d8;width:16px;display:grid;place-items:center;flex:none}
+.skrow .iname{flex:1}
+.stp2{display:flex;align-items:center;gap:8px}.stp2 .stp{width:32px;height:32px;font-size:18px;border-radius:10px}.stp2 b{min-width:14px;text-align:center}
+.chead .chip svg{vertical-align:-2px;margin-right:2px}
 .smk{background:radial-gradient(90% 130% at 100% 0%,rgba(143,168,216,.16),transparent 60%),var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:0 0 18px}
 .sk-top{display:flex;align-items:center;gap:8px;min-height:24px}
 .sk-top .lbl{margin-right:auto}
@@ -496,12 +504,12 @@ body.home .daynav{visibility:hidden}
   <div class="regs" id="regs" aria-label="Your regulars"></div>
   <form class="comp" id="comp">
     <button type="button" class="scanb" id="scanb" aria-label="Scan a barcode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></button>
-    <textarea id="inp" rows="1" placeholder="Or type what you ate" aria-label="Describe what you ate"></textarea>
+    <textarea id="inp" rows="1" placeholder="Food, drinks or a roll-up" aria-label="Describe what you ate, drank or smoked"></textarea>
     <div class="recbar"><span class="dot"></span><span class="t num" id="rt">0:00</span><span>Listening…</span><button type="button" class="x" id="cancelrec">Cancel</button></div>
     <button type="submit" class="send" id="send" aria-label="Log it"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <button type="button" class="mic" id="mic" aria-label="Record a meal"><svg class="go" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="stop" width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg></button>
   </form>
-  <div class="hint" id="hint">Tap the mic and say it like you'd tell a friend</div>
+  <div class="hint" id="hint">Tap the mic: “eggs on toast”, or “had a rollie”</div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -882,9 +890,13 @@ function errMsg(e){return e&&e.message&&/not set/.test(e.message)?'Setup needed:
 async function submitText(text,source='typed'){
   text=text.trim();if(!text)return;
   $('inp').value='';grow();inp.blur();
-  if(typeof SMK==='function'&&SMK()){const m=smokeFrom(text);if(m){addSmoke(m.n,null,source==='voice'?'voice':'typed');if(!m.rest)return;text=m.rest}}
-  draft={raw:text,loading:'Working it out…',source};showCard();
-  try{draft=await api('/parse',{method:'POST',body:JSON.stringify({text,source})})}catch(e){if(e.code===401)return closeCard();draft={raw:text,source,error:errMsg(e)}}
+  // roll-ups are picked out of the sentence here (no AI needed); any food goes on to the parser
+  const m=smokeFrom(text),orig=text,sm=m?{n:m.n}:null,smokeOnly=()=>{const n=london();return{raw:orig,source,items:[],smoke:sm,day:n.day,time:n.time,meal_type:null,question:null}};
+  if(m&&!m.rest){draft=smokeOnly();showCard();return}
+  if(m)text=m.rest;
+  draft={raw:orig,loading:'Working it out…',source};showCard();
+  try{draft=await api('/parse',{method:'POST',body:JSON.stringify({text,source})});if(sm){if(draft.error||!(draft.items||[]).length)draft=smokeOnly();else{draft.smoke=sm;draft.raw=orig}}}
+  catch(e){if(e.code===401)return closeCard();draft=sm?smokeOnly():{raw:text,source,error:errMsg(e)}}
   drawCard();
 }
 async function submitVoice(blob){
@@ -903,17 +915,22 @@ function drawCard(){
   const c=$('card');if(!draft){c.innerHTML='';return}
   if(draft.loading){c.innerHTML=`<div class="load"><b>${esc(draft.loading)}</b>${draft.raw?`<div class="raw">“${esc(draft.raw)}”</div>`:''}<div class="shim"></div><div class="shim" style="width:70%"></div><div class="shim" style="width:85%"></div></div>`;return}
   if(draft.error){c.innerHTML=`<div class="load"><b>${esc(draft.error)}</b>${draft.raw?`<div class="raw">“${esc(draft.raw)}”</div>`:''}</div><div class="acts"><button class="btn" data-a="cancel">Cancel</button><button class="btn pri" data-a="retry">Try again</button></div>`;return}
+  const wire=()=>{const ct=$('ctime');if(ct){ct.addEventListener('change',()=>{if(/^\d{2}:\d{2}$/.test(ct.value)){draft.time=ct.value;draft.edited=true}});ct.addEventListener('focus',stopTimer)}startTimer()};
+  if(draft.smoke&&!draft.items.length){const n=draft.smoke.n;
+    c.innerHTML=`<div class="chead"><span class="chip sel">${CIG} Roll-up</span><label class="chip num">at <input type="time" id="ctime" value="${esc(draft.time)}" aria-label="Time"></label></div>
+    <div class="tot num skstep"><button type="button" class="stp" data-sn="-1" aria-label="One fewer"${n<=1?' disabled':''}>−</button><span>${n} roll-up${n>1?'s':''}</span><button type="button" class="stp" data-sn="1" aria-label="One more">+</button></div>
+    <div class="mac num">${smokeFacts(n,draft.day)}</div><div class="raw">“${esc(draft.raw)}”</div>
+    <div class="bar"><i></i></div><div class="acts"><button class="btn" data-a="cancel">Undo</button><button class="btn pri" data-a="save">Save</button></div>`;wire();return}
   const t=totals(draft.items),range=Math.round(t.kcal_high-t.kcal_low)>20;
   c.innerHTML=`<div class="chead">${MT.map(m=>`<button class="chip ${m===draft.meal_type?'sel':''}" data-mt="${m}">${m}</button>`).join('')}<label class="chip num">at <input type="time" id="ctime" value="${esc(draft.time)}" aria-label="Time eaten"></label>${draft.day!==london().day?`<span class="chip">${esc(dayLabel(draft.day))}</span>`:''}</div>
   <div class="tot num">${range?'~':''}${fmt(t.kcal)} kcal${range?`<small>${fmt(t.kcal_low)}–${fmt(t.kcal_high)}</small>`:''}</div>
   <div class="mac num">${fmt(t.protein_g)} g protein · ${fmt(t.carbs_g)} g carbs · ${fmt(t.fat_g)} g fat${t.alcohol_units?` · ${t.alcohol_units} units`:''}</div>
   <div class="raw">“${esc(draft.raw)}”</div>
-  <ul class="items">${draft.items.map((i,k)=>`<li><button class="ib" data-ed="${k}"><span class="cd c-${esc(i.confidence)}"></span><span class="iname">${esc(i.name)}<small>${i.grams_est?fmt(i.grams_est)+' g · ':''}${esc(i.basis)}${i.confidence!=='high'?' · '+esc(i.confidence)+' confidence':''}</small></span><span class="ik num">${fmt(i.kcal)}</span></button>${draft.editing===k?`<div class="edit"><div><label for="eg">Grams</label><input id="eg" type="number" inputmode="decimal" value="${N(i.grams_est)||''}"></div><div><label for="ek">kcal</label><input id="ek" type="number" inputmode="numeric" value="${Math.round(N(i.kcal))}"></div><div><label for="ep">Protein g</label><input id="ep" type="number" inputmode="decimal" value="${N(i.protein_g)}"></div><button class="rm" data-rm="${k}">Remove item</button></div>`:''}</li>`).join('')}</ul>
+  <ul class="items">${draft.items.map((i,k)=>`<li><button class="ib" data-ed="${k}"><span class="cd c-${esc(i.confidence)}"></span><span class="iname">${esc(i.name)}<small>${i.grams_est?fmt(i.grams_est)+' g · ':''}${esc(i.basis)}${i.confidence!=='high'?' · '+esc(i.confidence)+' confidence':''}</small></span><span class="ik num">${fmt(i.kcal)}</span></button>${draft.editing===k?`<div class="edit"><div><label for="eg">Grams</label><input id="eg" type="number" inputmode="decimal" value="${N(i.grams_est)||''}"></div><div><label for="ek">kcal</label><input id="ek" type="number" inputmode="numeric" value="${Math.round(N(i.kcal))}"></div><div><label for="ep">Protein g</label><input id="ep" type="number" inputmode="decimal" value="${N(i.protein_g)}"></div><button class="rm" data-rm="${k}">Remove item</button></div>`:''}</li>`).join('')}${draft.smoke?`<li class="skrow"><span class="ci">${CIG}</span><span class="iname">Roll-up${draft.smoke.n===1?'':'s'}<small class="num">${smokeFacts(draft.smoke.n,draft.day)}</small></span><span class="stp2"><button type="button" class="stp" data-sn="-1" aria-label="One fewer">−</button><b class="num">${draft.smoke.n}</b><button type="button" class="stp" data-sn="1" aria-label="One more">+</button></span></li>`:''}</ul>
   ${draft.question?`<div class="q"><p>${esc(draft.question.text)}</p><div class="opts">${draft.question.options.map((o,k)=>`<button class="chip" data-opt="${k}">${esc(o.label)}</button>`).join('')}<button class="chip" data-opt="skip">Skip</button></div></div>`:''}
   <div class="bar"><i></i></div>
   <div class="acts"><button class="btn" data-a="cancel">Undo</button><button class="btn pri" data-a="save">Save</button></div>`;
-  const ct=$('ctime');if(ct){ct.addEventListener('change',()=>{if(/^\d{2}:\d{2}$/.test(ct.value)){draft.time=ct.value;draft.edited=true}});ct.addEventListener('focus',stopTimer)}
-  startTimer();
+  wire();
 }
 function applyEdit(){if(!draft||draft.editing==null)return;const i=draft.items[draft.editing];if(!i)return;
   const g=N($('eg')?.value),k=N($('ek')?.value),p=N($('ep')?.value);let ch=false;
@@ -926,8 +943,9 @@ $('card').addEventListener('click',e=>{
   if(b.dataset.a==='cancel'){closeCard();return}
   if(b.dataset.a==='retry'){const d=draft;if(d.blob&&!d.raw)submitVoice(d.blob);else submitText(d.raw,d.source||'typed');return}
   if(b.dataset.a==='save'){applyEdit();draft.editing=null;save();return}
+  if(b.dataset.sn&&draft.smoke){const n=Math.max(draft.items.length?0:1,Math.min(20,draft.smoke.n+ +b.dataset.sn));if(!n)draft.smoke=null;else draft.smoke.n=n;drawCard();return}
   if(b.dataset.mt){draft.meal_type=b.dataset.mt;drawCard();return}
-  if(b.dataset.rm!=null){draft.items.splice(+b.dataset.rm,1);draft.editing=null;draft.edited=true;if(!draft.items.length){closeCard();return}drawCard();return}
+  if(b.dataset.rm!=null){draft.items.splice(+b.dataset.rm,1);draft.editing=null;draft.edited=true;if(!draft.items.length&&!draft.smoke){closeCard();return}drawCard();return}
   if(b.dataset.ed!=null){applyEdit();const k=+b.dataset.ed;draft.editing=draft.editing===k?null:k;drawCard();stopTimer();return}
   if(b.dataset.opt!=null){const q=draft.question;if(b.dataset.opt!=='skip'){const o=q.options[+b.dataset.opt],i=draft.items[q.item];for(const f of F)if(o[f]!=null)i[f]=N(o[f]);if(o.grams_est)i.grams_est=N(o.grams_est);if(!o.kcal_low)i.kcal_low=i.kcal;if(!o.kcal_high)i.kcal_high=i.kcal;i.confidence='high';i.unit=String(o.label)}draft.question=null;drawCard();return}
 });
@@ -936,10 +954,11 @@ $('card').addEventListener('input',stopTimer);
 async function save(){
   if(!draft||!draft.items||draft.saving)return;stopTimer();draft.saving=true;
   const d=draft;closeCard();
+  if(d.smoke&&d.smoke.n>0){const sp=addSmoke(d.smoke.n,dayTimeISO(d.day,d.time),d.source==='voice'?'voice':'typed',!!d.items.length);if(!d.items.length)return;await sp}
   const before=G&&P?{xp:G.xp,L:G.lvl.L,done:new Set((G.daily.get(P.to)||{done:[]}).done)}:null;
   try{const row=await api('/meals',{method:'POST',body:JSON.stringify({raw:d.raw,items:d.items,day:d.day,time:d.time,meal_type:d.meal_type,source:d.source,edited:!!d.edited})});
     if(row.day!==view)view=row.day;await refresh();loadRegs();
-    let msg=`Saved · ${fmt(row.total_kcal)} kcal`;
+    let msg=`Saved · ${fmt(row.total_kcal)} kcal${d.smoke&&d.smoke.n?` + ${d.smoke.n} roll-up${d.smoke.n>1?'s':''}`:''}`;
     if(before&&G){const gain=G.xp-before.xp,nd=((G.daily.get(P.to)||{}).done||[]).filter(id=>!before.done.has(id));
       if(gain>0)msg+=` · +${fmt(gain)} XP`;
       if(G.lvl.L>before.L){msg=`Level ${G.lvl.L}! · +${fmt(gain)} XP`;const lv=$('pills').querySelector('.lv');lv&&lv.classList.add('up')}
@@ -952,7 +971,8 @@ async function removeMeal(id){try{await api('/meals/'+encodeURIComponent(id),{me
 
 /* ---------- composer ---------- */
 const inp=$('inp');
-function grow(){inp.style.height='auto';inp.style.height=Math.min(120,inp.scrollHeight)+'px';$('comp').classList.toggle('typed',!!inp.value.trim())}
+function grow(){inp.style.height='auto';inp.style.height=Math.min(120,inp.scrollHeight)+'px';
+  const hs=inp.value.trim()?smokeFrom(inp.value):null;if(hs)$('hint').textContent=hs.rest?`Logs ${hs.n} roll-up${hs.n>1?'s':''} and the food`:`Logs ${hs.n} roll-up${hs.n>1?'s':''}`;else if(!$('comp').classList.contains('rec')&&/^Logs \d/.test($('hint').textContent))$('hint').textContent=HINT;$('comp').classList.toggle('typed',!!inp.value.trim())}
 inp.addEventListener('input',grow);
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitText(inp.value)}});
 $('comp').addEventListener('submit',e=>{e.preventDefault();submitText(inp.value,fromVoice?'voice':'typed')});
@@ -1017,7 +1037,7 @@ $('prodsheet').addEventListener('click',e=>{const b=e.target.closest('button');i
 /* ---------- voice: the phone's own speech recognition (free, on-device/Siri) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,t0=0,tick=null,cancelled=false,heard='',interim='',failed='';
-const comp=$('comp'),HINT="Tap the mic and say it like you'd tell a friend";
+const comp=$('comp'),HINT="Tap the mic: “eggs on toast”, or “had a rollie”";
 function showHeard(){inp.value=(heard+' '+interim).trim();grow();fromVoice=true}
 function endUI(){clearInterval(tick);comp.classList.remove('rec');$('hint').textContent=HINT}
 function startRec(){
@@ -1392,12 +1412,18 @@ $('smkcard').addEventListener('click',e=>{if(e.target.closest('#skAdd')){let ts=
     addSmoke(1,ts,'tap');return}
   const b=e.target.closest('[data-skdel]');if(b){const id=b.dataset.skdel;if(skArm!==id){skArm=id;renderSmokeCard();setTimeout(()=>{if(skArm===id){skArm=null;renderSmokeCard()}},3000);return}skArm=null;delSmoke(id)}});
 
-async function addSmoke(n=1,ts=null,source='tap'){if(!SMK())return;if(navigator.vibrate)navigator.vibrate(12);
+function dayTimeISO(day,time){if(day===london().day&&time===london().time)return null;const[y,m,d]=day.split('-').map(Number),[h,mi]=String(time||'12:00').split(':').map(Number),g=Date.UTC(y,m-1,d,h,mi),l=london(new Date(g)),[ly,lm,ld]=l.day.split('-').map(Number),[lh,lmi]=l.time.split(':').map(Number);return new Date(g-(Date.UTC(ly,lm-1,ld,lh,lmi)-g)).toISOString()}
+function smokeFacts(n,day){const s=P&&P.smoke||{},mg=N(s.nicotine_mg)||1,each=(N(s.pouch_price)||27.95)/Math.max(1,(N(s.pouch_g)||30)/Math.max(.05,N(s.rollup_g)||.5));
+  const L=SMK()&&P?smkLimit(day||london().day):null,c=P?smkN(day||london().day):0;
+  return`~${(n*mg).toFixed(n*mg<10?1:0)} mg nicotine · £${(n*each).toFixed(2)}${L!=null?` · ${c+n} of ${L} ${day&&day!==london().day?'that day':'today'}`:''}`}
+async function addSmoke(n=1,ts=null,source='tap',quiet=false){if(!P){toast('One moment, still loading');return}if(navigator.vibrate)navigator.vibrate(12);
+  let first=false;if(!SMK()){try{first=!P.smoke;P.smoke=await api(PROG+'/smoke-settings',{method:'PUT',body:JSON.stringify(first?{enabled:true,mode:'track',plan_start:london().day}:{enabled:true})})}catch(e){toast("Couldn't log that. Try again?");return}}
   const before=G?G.xp:0,tmp={id:'tmp'+Date.now(),ts:ts||new Date().toISOString(),day:ts?london(new Date(ts)).day:london().day,n};
   P.smokes.push(tmp);smkIndex();renderGame();
   try{const r=await api(PROG+'/smokes',{method:'POST',body:JSON.stringify({n,ts,source})});await loadProgress();
     const c=smkN(r.day),L=smkLimit(r.day),when=r.day===P.to?'today':fmtDay(r.day);
-    toast(L==null?`${n>1?n+' roll-ups':'Roll-up'} logged · ${c} ${when}`:c>L?`Logged · ${c} of ${L} ${when}, over the limit`:`Logged · ${c} of ${L} ${when}`,'Undo',()=>delSmoke(r.id))}
+    if(first){toast(`Roll-up logged · tracking on`,'Set a plan',openSmk);return}
+    if(!quiet)toast(L==null?`${n>1?n+' roll-ups':'Roll-up'} logged · ${c} ${when}`:c>L?`Logged · ${c} of ${L} ${when}, over the limit`:`Logged · ${c} of ${L} ${when}`,'Undo',()=>delSmoke(r.id))}
   catch(e){P.smokes=P.smokes.filter(x=>x!==tmp);smkIndex();renderGame();if(e.code!==401)toast("Couldn't log that. Try again?")}}
 async function delSmoke(id){try{await api(PROG+'/smokes/'+encodeURIComponent(id),{method:'DELETE'});await loadProgress();toast('Roll-up removed')}catch(e){toast("Couldn't remove it")}}
 
